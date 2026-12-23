@@ -54,6 +54,7 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 .need input{width:22px;height:22px;margin-top:2px;accent-color:#8f6510;flex:none}.need small{display:block;color:var(--mut)}
 .need input:checked+span{opacity:.55;text-decoration:line-through}
 .prog{margin-top:12px;font-weight:700}
+.smh{margin-top:44px;font-size:22px}.smt-wrap{overflow-x:auto;margin-top:14px}.smt{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}.smt th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--head)}.smt td{vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}.smt td:first-child{font-weight:700;width:28%}.smt a{color:var(--deep);font-weight:600;white-space:nowrap}
 .out{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.out h3{border-top:2px solid var(--head);padding-top:12px}.out p{margin-top:6px}
 /* цена */
 .price{background:var(--deep);color:#fff;padding-bottom:110px}.price h2{color:#fff}
@@ -87,7 +88,9 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 <div><h3>Опыт Recount в Грузии</h3><p>Оффер «самая дешёвая корзина», связка SEO и недорогой рекламы, подключение магазинов по API, тендеры. Проверяем, что переносится в Россию напрямую, что адаптировать, от чего отказаться. В Грузии заказы во многом идут по телефону, а в России покупатель привык заказывать на сайте.</p></div>
 <div><h3>Параллельно с Грузией</h3><p>Диагностику Recount в Грузии ведёт та же команда. Это отдельные проекты, но выводы о платформе и процессах сразу работают в обоих. Сроки российского проекта от грузинского не зависят.</p></div>
 <div><h3>Одна модель для всех исполнителей</h3><p>Готовая модель становится общим ТЗ для разработчиков, маркетологов и подрядчиков по рекламе. Когда все получают задачу из одной модели, работы не дублируются и не расходятся.</p></div>
-</div></section>
+</div>
+<h3 class="smh">Какие документы Soilmark работают на какой результат</h3>
+<div class="smt-wrap"><table class="smt"><thead><tr><th>Результат проекта</th><th>Документы Soilmark</th><th>Что из них берём</th></tr></thead><tbody id="smt"></tbody></table></div></section>
 
 <section class="band tint"><h2>Что нужно от вас</h2>
 <p class="lead">Отмечайте пункты по мере готовности: отметки сохраняются в этом браузере.</p>
@@ -141,6 +144,8 @@ tl.append(mile,det);showWeek(0);
 const D='https://drive.google.com/file/d/';
 const S={market:['Первичный анализ рынка','1ubbu1pXOg916NCQZTlZLFt612fFBBwxt'],interviews:['Экспертные интервью','1uc2Z_R4GLc_i29lJ1m8x110EkWsmCqDZ'],assort:['Ассортимент','1wgBUU_KvLEEwSnhWr8Wk5Mta83Ro7Kp1'],summary:['Резюме этапа 2','1MxNBGvbIHEho1auY6OsGsmC8Nntd1HcK'],check:['Сверка этапа','1iATWATodSWolzHB94-L5TAY33vZ19ZRb'],req:['Карта требований','1QkWHO8EnaLBOUUUR_kZ8qfvppazu73sP'],fin:['Финансовая модель','1mZQHdfm7D8dQtOTULWf_GNy8jZkiKv5y']};
 const SR=[['market','summary','fin'],['check','interviews','fin'],['interviews','assort'],['market','assort'],['req','assort'],['interviews','req'],['market','summary'],['fin','summary'],['summary']];
+const TK=['Объём рынка, выводы исследования, структура доходов и затрат','Открытые вопросы, допущения финмодели, сомнения экспертов','Первые гипотезы о клиенте и вопросы для наших интервью','Механика RECOUNT.GE, 20 российских сервисов, поставщики и категории','Стартовый список требований к платформе','Как работают бригады и магазины, требования к процессам','Конкуренты, их маркетинг и свободные ниши','Финмодель как основа трёх сценариев и бюджетов','Сверяем решение с выводами исследования'];
+$('#smt').innerHTML=R.map((r,i)=>`<tr><td>${i+1}. ${esc(r[0])}</td><td>${SR[i].map(k=>`<a href="${D}${S[k][1]}/view" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(', ')}</td><td>${esc(TK[i])}</td></tr>`).join('');
 $('#res').innerHTML=R.map((r,i)=>`<details class="res"><summary><span class="n">${i+1}</span><span class="t">${esc(r[0])}</span></summary><div class="body"><div><p>${esc(r[1])}</p><span class="when">Готово к концу недели ${r[2]}</span></div><div><h4>Методы</h4><div class="chips">${r[3].map(id=>`<a href="${CAT}${id}">${esc(M[id]||id)}</a>`).join('')}</div><h4 class="sm">Материалы Soilmark</h4><div class="chips">${SR[i].map(k=>`<a class="ext" href="${D}${S[k][1]}/view" target="_blank" rel="noopener">${esc(S[k][0])} ↗</a>`).join('')}</div></div></div></details>`).join('');
 // допущения
 $('#ass').innerHTML=A.map((a,i)=>`<div class="card"><p class="q">${esc(a[0])}</p><button type="button" aria-expanded="false" aria-controls="a${i}">Как проверим</button><p class="a" id="a${i}" hidden>${esc(a[1])}</p></div>`).join('');
