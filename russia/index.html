@@ -56,7 +56,7 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 .prog{margin-top:12px;font-weight:700}
 .smh{margin-top:44px;font-size:22px}.smt-wrap{overflow-x:auto;margin-top:14px}.smt{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}.smt th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--head)}.smt td{vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}.smt td:first-child{font-weight:700;width:28%}.smt a{color:var(--deep);font-weight:600;white-space:nowrap}
 .cs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.cs button{min-width:48px;min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:24px;font:inherit;font-weight:700;cursor:pointer;padding:0 16px}.cs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
-.csp{margin-top:20px;background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:26px}.csp h3{font-size:22px}.csg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px;margin-top:18px}.csg h4{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}.csg .bad h4{color:light-dark(#a3361b,#ff9b7d)}.csg .good h4{color:var(--gold)}.csg p+p{margin-top:8px}.csg .src{font-size:14px;color:var(--mut)}.csg .src a{color:inherit}
+.csp{margin-top:20px;background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:26px}.csp h3{font-size:22px}.csg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:18px}.csg h4{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}.csg .bad h4{color:light-dark(#a3361b,#ff9b7d)}.csg .good h4{color:var(--gold)}.csg p+p{margin-top:8px}.csg .src{font-size:14px;color:var(--mut)}.csg .src a{color:inherit}
 @media(max-width:860px){.csg{grid-template-columns:1fr}}
 .out{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.out h3{border-top:2px solid var(--head);padding-top:12px}.out p{margin-top:6px}
 /* цена */
@@ -70,6 +70,7 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px;max-width:900px}.stats div{border-left:3px solid #e0b456;padding-left:14px}.stats b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:#fff}.stats span{display:block;font-size:14px;color:#c9d6d4;margin-top:4px}
 .flow{display:flex;align-items:center;gap:12px;margin-top:30px;max-width:1000px}.flow>div{border-radius:8px}.fin,.fout{flex:1;display:flex;flex-direction:column;gap:6px}.fin span,.fout span{background:#ffffff14;border:1px solid #ffffff2e;border-radius:6px;padding:7px 12px;font-size:14px;font-weight:600}.fout span{background:#e0b456;color:#18272a;border-color:#e0b456}.fmid{flex:none;background:#fff;color:var(--deep);padding:16px 18px;text-align:center;font-weight:800;font-size:18px}.fmid small{font-weight:500;font-size:13px;color:#516265}.farr{flex:none;font-size:26px;color:#e0b456}
 .resg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}.resg .res{margin:0;border:1.5px solid var(--line);border-radius:8px;padding:0 16px;background:var(--bg)}.resg .res[open]{grid-column:1/-1;border-color:var(--gold);box-shadow:0 6px 20px #0000001a}.resg summary{min-height:84px;gap:12px}.resg .n{font-size:34px;width:auto}.ic{width:30px;height:30px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.resg summary .t{font-size:16px}.resg summary .t small{font-size:13px;margin-top:2px}.resg .body{padding:4px 0 20px 0}
+.exk{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px}
 .ill{display:block;width:100%;height:auto;margin-top:16px;border:1px solid var(--line);border-radius:10px}
 .cs button{display:inline-flex;align-items:center;gap:8px}.cs button span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:12px;background:var(--tint);color:var(--ink);font-size:13px}.cs button[aria-pressed=true] span{background:#e0b456;color:#18272a}
 @media(max-width:900px){.resg{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{flex-direction:column;align-items:stretch}.farr{transform:rotate(90deg);text-align:center}}
@@ -89,8 +90,8 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 <p class="lead">Девять рабочих документов, по которым можно сразу ставить задачи команде и подрядчикам. Нажмите на результат: увидите, что в нём, когда он будет готов и какими методами мы его делаем. Методы открываются в каталоге.</p>
 <div id="res" class="resg"></div></section>
 
-<section class="band" id="why"><h2>Что это даст на практике</h2>
-<p class="lead">Каждый результат решает конкретную проблему. Выберите пример: что бывает без этого инструмента и как он сработал или не сработал у известных компаний.</p>
+<section class="band" id="why"><h2>Примеры из международной практики</h2>
+<p class="lead">Девять историй известных компаний, по одной на каждый результат проекта. На них видно, что бывает, когда эту работу делают вовремя и когда её пропускают. Выберите компанию.</p>
 <div class="cs" id="csb" role="group" aria-label="Результат"></div>
 <div class="csp" id="csp" aria-live="polite"></div></section>
 
@@ -222,7 +223,7 @@ svg(hd(20,32,'Shell: сценарии вместо одного прогноза
  b+=tx(340,150,'ошибка пилота стоит недели,',{c:MT,s:13})+tx(340,168,'а не всей страны',{c:MT,s:13})+ok(352,208,'риск ограничен');return svg(b,'Target в Канаде против поэтапного входа')})()];
 const csb=$('#csb'),csp=$('#csp');
 function showCase(i){csb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const c=CS[i];
- csp.innerHTML=`<h3>${i+1}. ${esc(R[i][0])}</h3>${ILL[i]}<div class="csg"><div class="bad"><h4>Если этого не сделать</h4><p>${esc(c.bad)}</p></div><div><h4>Пример: ${esc(c.ex[0])}</h4><p>${esc(c.ex[1])}</p><p class="src">Источник: <a href="${c.src[1]}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p></div></div>`;}
+ csp.innerHTML=`<p class="exk">Пример к результату ${i+1}: ${esc(R[i][0])}</p><h3>${esc(c.ex[0])}</h3>${ILL[i]}<div class="csg"><div><h4>Что произошло</h4><p>${esc(c.ex[1])}</p><p class="src">Источник: <a href="${c.src[1]}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p></div><div class="bad"><h4>Чем рискует проект без этого</h4><p>${esc(c.bad)}</p></div></div>`;}
 CS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span>${i+1}</span>${esc(c.ex[0])}`;b.title=R[i][0];b.setAttribute('aria-controls','csp');b.addEventListener('click',()=>showCase(i));csb.append(b)});showCase(0);
 const IC=[
 '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M3 12h18"/>',
