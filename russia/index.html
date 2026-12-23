@@ -31,7 +31,7 @@ header.band{background:var(--deep);color:#fff}header .kick{font-size:14px;font-w
 .wkd ul{padding-left:18px}.wkd li{margin-top:4px}
 /* результаты */
 .res{border-top:1px solid var(--line);margin-top:4px}
-.res:first-of-type{margin-top:24px}
+.res:first-of-type{margin-top:0}
 summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:56px;padding-block:12px}summary::-webkit-details-marker{display:none}
 summary .t{flex:1;font-weight:700;font-size:18px;line-height:1.35}summary .t small{display:block;font-weight:500;font-size:15px;color:var(--mut)}
 summary::after{content:"+";flex:none;width:22px;text-align:center;font-size:24px;line-height:1;color:var(--gold)}details[open]>summary::after{content:"−"}
@@ -67,22 +67,30 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 .pbox dt{font-weight:700;margin-top:12px}.pbox dt:first-child{margin-top:0}
 .jump{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:16px;z-index:5;display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 4px 18px #0005;background:light-dark(#e8bd5c,#e0b456);color:#18272a;border:2px solid light-dark(#1b3a40,#0f1819)}
 @media(max-width:900px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}.ass,.pbox,.out,.wkd .cols2{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr);padding-left:0}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px;max-width:900px}.stats div{border-left:3px solid #e0b456;padding-left:14px}.stats b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;line-height:1;color:#fff}.stats span{display:block;font-size:14px;color:#c9d6d4;margin-top:4px}
+.flow{display:flex;align-items:center;gap:12px;margin-top:30px;max-width:1000px}.flow>div{border-radius:8px}.fin,.fout{flex:1;display:flex;flex-direction:column;gap:6px}.fin span,.fout span{background:#ffffff14;border:1px solid #ffffff2e;border-radius:6px;padding:7px 12px;font-size:14px;font-weight:600}.fout span{background:#e0b456;color:#18272a;border-color:#e0b456}.fmid{flex:none;background:#fff;color:var(--deep);padding:16px 18px;text-align:center;font-weight:800;font-size:18px}.fmid small{font-weight:500;font-size:13px;color:#516265}.farr{flex:none;font-size:26px;color:#e0b456}
+.resg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}.resg .res{margin:0;border:1.5px solid var(--line);border-radius:8px;padding:0 16px;background:var(--bg)}.resg .res[open]{grid-column:1/-1;border-color:var(--gold);box-shadow:0 6px 20px #0000001a}.resg summary{min-height:84px;gap:12px}.resg .n{font-size:34px;width:auto}.ic{width:30px;height:30px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.resg summary .t{font-size:16px}.resg summary .t small{font-size:13px;margin-top:2px}.resg .body{padding:4px 0 20px 0}
+.ill{display:block;width:100%;height:auto;margin-top:16px;border:1px solid var(--line);border-radius:10px}
+.cs button{display:inline-flex;align-items:center;gap:8px}.cs button span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:12px;background:var(--tint);color:var(--ink);font-size:13px}.cs button[aria-pressed=true] span{background:#e0b456;color:#18272a}
+@media(max-width:900px){.resg{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{flex-direction:column;align-items:stretch}.farr{transform:rotate(90deg);text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header class="band">
 <p class="kick">Коммерческое предложение · Maximum AI</p>
 <h1>Бизнес-модель запуска Recount в России</h1>
 <p class="lead">Платформа Recount почти готова к новым рынкам, исследование рынка собрано. Не хватает решения, на какой модели заходить: кто главный клиент, за что он платит, какой оффер заставит его сменить поставщика и сколько денег нужно до первой точки решения. За четыре недели мы собираем это решение и техническое задание для разработчиков.</p>
+<div class="stats"><div><b>4</b><span>недели работы</span></div><div><b>9</b><span>рабочих документов</span></div><div><b>15.01</b><span>первые задачи разработчикам</span></div><div><b>29.01</b><span>решение о запуске</span></div></div>
+<div class="flow" aria-hidden="true"><div class="fin"><span>Исследование Soilmark</span><span>Опыт Recount в Грузии</span><span>Платформа почти готова</span></div><div class="farr">→</div><div class="fmid">4 недели<br><small>сессия, интервью, расчёты</small></div><div class="farr">→</div><div class="fout"><span>Бизнес-модель</span><span>ТЗ разработчикам</span><span>Решение о запуске</span></div></div>
 <div class="goal"><b>Цель проекта</b>Решение «запускаемся, как именно и с каким бюджетом» и ТЗ для разработчиков, которые получают первые задачи уже в середине января.</div>
 <div class="tl" id="tl"></div>
 </header>
 <main>
 <section class="band"><h2>Что вы получите</h2>
 <p class="lead">Девять рабочих документов, по которым можно сразу ставить задачи команде и подрядчикам. Нажмите на результат: увидите, что в нём, когда он будет готов и какими методами мы его делаем. Методы открываются в каталоге.</p>
-<div id="res"></div></section>
+<div id="res" class="resg"></div></section>
 
 <section class="band" id="why"><h2>Что это даст на практике</h2>
-<p class="lead">Каждый результат решает конкретную проблему. Выберите номер: что бывает без этого инструмента и как он сработал или не сработал у известных компаний.</p>
+<p class="lead">Каждый результат решает конкретную проблему. Выберите пример: что бывает без этого инструмента и как он сработал или не сработал у известных компаний.</p>
 <div class="cs" id="csb" role="group" aria-label="Результат"></div>
 <div class="csp" id="csp" aria-live="polite"></div></section>
 
@@ -162,7 +170,7 @@ const CS=[
  ex:['Zappos и Quibi','Основатель Zappos в 1999 году не закупал обувь. Он фотографировал пары в местных магазинах, выкладывал на сайт и покупал только после заказа. Так он почти бесплатно проверил главное: будут ли люди покупать обувь онлайн. Quibi в 2020 году собрала около 1,75 млрд долларов на короткие сериалы для телефона, не проверив, готовы ли зрители за это платить, и закрылась меньше чем через год.'],
  src:['Quibi','https://en.wikipedia.org/wiki/Quibi']},
 {bad:'Улучшаем то, что клиенту не важно: дизайн, ширину каталога, скидки. А он уходит, потому что материалы приехали не к началу смены.',
- ex:['Молочный коктейль Клейтона Кристенсена','Сеть фастфуда пыталась поднять продажи коктейлей, меняя вкус по опросам, и ничего не менялось. Исследователи Кристенсена увидели, что большую часть коктейлей покупают утром водители, которым нужно чем-то занять долгую дорогу. Когда продукт стали улучшать под эту «работу», а не под вкусы, продажи пошли вверх.'],
+ ex:['Молочный коктейль Кристенсена','Сеть фастфуда пыталась поднять продажи коктейлей, меняя вкус по опросам, и ничего не менялось. Исследователи Кристенсена увидели, что большую часть коктейлей покупают утром водители, которым нужно чем-то занять долгую дорогу. Когда продукт стали улучшать под эту «работу», а не под вкусы, продажи пошли вверх.'],
  src:['Harvard Business School','https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing']},
 {bad:'Задача «курицы и яйца»: магазины не подключаются без покупателей, покупатели не приходят без магазинов. Площадка тратит деньги на обе стороны сразу и не набирает ни одной.',
  ex:['Faire','Оптовый маркетплейс Faire соединяет небольшие магазины с производителями. Чтобы магазины решились заказывать у незнакомых брендов, площадка взяла риск на себя: отсрочка платежа на 60 дней и бесплатный возврат первого заказа. Магазины пошли, а за ними и производители.'],
@@ -182,11 +190,52 @@ const CS=[
 {bad:'Решение о запуске принимают разом и с размахом. Ошибки, которые на пилоте стоили бы недели, становятся системными.',
  ex:['Target в Канаде','В 2013 году американская сеть Target вошла в Канаду сразу сотней с лишним магазинов. Сбои в поставках и пустые полки отпугнули покупателей, и в 2015 году компания закрыла все 133 магазина и ушла из страны с многомиллиардными потерями.'],
  src:['Target','https://corporate.target.com/press/release/2015/01/target-corporation-announces-plans-to-discontinue-canadian-operations']}];
+const C1='#1b3a40',G='#b8861b',RD='#c0492b',GR='#2f7d5b',LN='#cfdbd9',TN='#edf3f2',MT='#516265';
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||14}" font-weight="${o.w||500}" fill="${o.c||C1}" text-anchor="${o.a||'start'}"${o.d?' text-decoration="line-through"':''}>${s}</text>`;
+const bx=(x,y,w,h,f=TN,st=C1,l='',o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="${st}" stroke-width="1.5"/>`+(l?tx(x+w/2,y+h/2+5,l,{a:'middle',s:o.s||13,w:o.w||600,c:o.c||C1}):'');
+const ar=(x1,y1,x2,y2,c=C1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2" marker-end="url(#ah)"/>`;
+const ok=(x,y,s)=>`<circle cx="${x}" cy="${y}" r="11" fill="${GR}"/><path d="M${x-5} ${y} l3.5 3.5 6-7" stroke="#fff" stroke-width="2.4" fill="none"/>`+tx(x+20,y+5,s,{c:GR,w:700});
+const no=(x,y,s)=>`<circle cx="${x}" cy="${y}" r="11" fill="${RD}"/><path d="M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8" stroke="#fff" stroke-width="2.4"/>`+tx(x+20,y+5,s,{c:RD,w:700});
+const hd=(x,y,s)=>tx(x,y,s,{s:15,w:800});
+const div=`<line x1="320" y1="16" x2="320" y2="214" stroke="${LN}" stroke-dasharray="4 4"/>`;
+const svg=(b,lbl)=>`<svg class="ill" viewBox="0 0 640 230" role="img" aria-label="${lbl}"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs><rect width="640" height="230" rx="10" fill="#fff"/>${b}</svg>`;
+const ILL=[
+svg(hd(20,32,'Webvan, 1999–2001')+bx(24,56,110,58,TN,C1,'свои склады')+bx(150,66,100,40,TN,C1,'автопарк')+tx(24,146,'800+ млн $ вложено',{c:MT})+tx(24,166,'до доказанного спроса',{c:MT})+no(36,198,'банкротство в 2001')+div
+ +hd(340,32,'Instacart, с 2012')+bx(340,50,72,32,'#fff',C1,'магазин',{s:12})+bx(420,50,72,32,'#fff',C1,'магазин',{s:12})+bx(500,50,72,32,'#fff',C1,'магазин',{s:12})+ar(456,84,430,112)+bx(372,114,96,34,TN,C1,'курьер')+ar(470,131,506,131)+bx(510,114,110,34,TN,C1,'покупатель')+tx(340,174,'склады не строили: берут то,',{c:MT})+tx(340,192,'что уже лежит в магазинах',{c:MT})+ok(352,214,'модель без своих складов'),'Webvan против Instacart'),
+svg(hd(20,32,'Zappos, 1999')+bx(20,54,86,54,TN,C1)+tx(63,77,'фото обуви',{a:'middle',s:12,w:600})+tx(63,93,'в магазине',{a:'middle',s:12,w:600})+ar(108,81,122,81)+bx(124,54,78,54,TN,C1)+tx(163,77,'заказ',{a:'middle',s:12,w:600})+tx(163,93,'на сайте',{a:'middle',s:12,w:600})+ar(204,81,218,81)+bx(220,54,90,54,TN,C1)+tx(265,77,'покупка',{a:'middle',s:12,w:600})+tx(265,93,'после заказа',{a:'middle',s:12,w:600})+tx(20,142,'склада и закупки нет,',{c:MT})+tx(20,160,'проверяется только спрос',{c:MT})+ok(32,198,'проверено почти даром')+div
+ +hd(340,32,'Quibi, 2020')+`<rect x="340" y="54" width="270" height="36" rx="6" fill="${RD}"/>`+tx(352,77,'≈1,75 млрд $ до проверки спроса',{c:'#fff',w:700,s:13})+`<rect x="340" y="104" width="44" height="36" rx="6" fill="${LN}"/>`+tx(394,127,'меньше года работы',{c:MT})+tx(340,166,'спрос на платные короткие',{c:MT})+tx(340,184,'сериалы не проверили',{c:MT})+no(352,212,'закрылась в 2020'),'Zappos против Quibi'),
+(()=>{const h=[22,70,100,64,30,26,34,30,24,22,28,34,30,26,22,18,14];let b=hd(20,32,'Когда покупают молочный коктейль (схема)');h.forEach((v,i)=>{const x=24+i*24;b+=`<rect x="${x}" y="${190-v}" width="16" height="${v}" rx="3" fill="${i>=1&&i<=3?G:LN}"/>`});['6','9','12','15','18','21'].forEach((s,k)=>b+=tx(32+k*72,208,s,{s:12,c:MT,a:'middle'}));b+=tx(24,224,'часы',{s:11,c:MT});
+ b+=bx(450,60,170,120,TN,LN)+tx(464,86,'Утро, водители:',{w:800})+tx(464,108,'коктейль нужен,',{c:MT})+tx(464,126,'чтобы занять',{c:MT})+tx(464,144,'долгую дорогу',{c:MT})+tx(464,166,'это и есть «работа»',{c:G,w:700,s:13});return svg(b,'Схема: продажи коктейлей утром')})(),
+svg(bx(24,60,150,70,TN,C1)+tx(99,90,'небольшие',{a:'middle',w:700})+tx(99,110,'магазины',{a:'middle',w:700})+bx(466,60,150,70,TN,C1)+tx(541,90,'производители',{a:'middle',w:700})+tx(541,110,'и бренды',{a:'middle',w:700})+`<circle cx="320" cy="95" r="44" fill="${C1}"/>`+tx(320,101,'Faire',{a:'middle',c:'#fff',w:800,s:18})+ar(176,95,272,95)+ar(368,95,464,95)+tx(224,82,'заказы',{a:'middle',s:12,c:MT})+tx(416,82,'новые',{a:'middle',s:12,c:MT})+tx(416,118,'покупатели',{a:'middle',s:12,c:MT})
+ +bx(150,156,340,56,'#fff7e6',G)+tx(320,180,'риск берёт площадка:',{a:'middle',w:800,c:G})+tx(320,200,'отсрочка 60 дней и бесплатный возврат первого заказа',{a:'middle',s:12,c:C1})+hd(24,32,'Как Faire запустила обе стороны рынка'),'Схема Faire'),
+svg(hd(20,32,'Burbn, 2010')+bx(20,50,230,140,TN,C1)+tx(40,84,'отметки в местах',{c:MT,d:1})+tx(40,112,'планы на вечер',{c:MT,d:1})+tx(40,140,'другие функции',{c:MT,d:1})+`<rect x="34" y="152" width="120" height="28" rx="5" fill="${G}"/>`+tx(46,171,'фотографии',{c:'#fff',w:800})+ar(262,120,358,120,G)+tx(310,108,'оставили',{a:'middle',s:12,c:MT})+tx(310,144,'только фото',{a:'middle',s:12,c:MT})
+ +hd(372,32,'Instagram, 2010')+bx(372,60,240,80,'#fff7e6',G)+tx(492,96,'одна функция,',{a:'middle',w:700})+tx(492,118,'сделанная хорошо',{a:'middle',w:700})+ok(384,188,'≈1 млн людей за 2 месяца'),'Burbn и Instagram'),
+svg(hd(20,32,'Katerra: привлекла больше 2 млрд $')+tx(20,54,'проектирование, заводы, стройка: почти всё своё',{c:MT,s:13})+`<line x1="40" y1="200" x2="600" y2="200" stroke="${LN}"/><line x1="40" y1="70" x2="40" y2="200" stroke="${LN}"/>`
+ +`<path d="M40 190 C200 180 330 140 560 78" stroke="${RD}" stroke-width="3" fill="none"/><path d="M40 194 C200 188 360 176 560 160" stroke="${C1}" stroke-width="3" fill="none"/>`+tx(430,142,'операционная сложность',{c:RD,w:700,s:13})+tx(440,184,'выручка',{c:C1,w:700,s:13})+tx(40,218,'2015',{s:12,c:MT})+tx(560,218,'2021',{s:12,c:MT,a:'middle'})+no(150,110,'2021: банкротство'),'Katerra: сложность росла быстрее выручки'),
+svg(hd(20,32,'Skyscanner: одна понятная мысль')+[['авиакомпания A','18 400'],['авиакомпания B','15 900'],['агентство C','17 200'],['агентство D','16 800']].map((r,i)=>bx(24,50+i*42,170,34,TN,C1)+tx(36,72+i*42,r[0],{s:12,w:600})+tx(184,72+i*42,r[1],{s:12,c:MT,a:'end'})+ar(196,67+i*42,282,128)).join('')
+ +`<circle cx="320" cy="128" r="36" fill="${C1}"/>`+tx(320,124,'сравнение',{a:'middle',c:'#fff',s:12,w:700})+tx(320,140,'цен',{a:'middle',c:'#fff',s:12,w:700})+ar(358,128,420,128,G)+bx(424,96,196,64,'#fff7e6',G)+tx(522,122,'15 900',{a:'middle',w:800,s:18,c:G})+tx(522,144,'«найдём дешевле»',{a:'middle',s:13})+tx(424,190,'цены условные',{s:11,c:MT}),'Skyscanner: сравнение цен'),
+svg(hd(20,32,'Shell: сценарии вместо одного прогноза')+`<circle cx="60" cy="125" r="9" fill="${C1}"/>`+tx(60,156,'начало',{a:'middle',s:12,c:MT})+tx(60,172,'1970-х',{a:'middle',s:12,c:MT})
+ +`<path d="M70 125 C160 125 180 70 260 70" stroke="${LN}" stroke-width="3" fill="none"/><path d="M70 125 L260 125" stroke="${LN}" stroke-width="3"/><path d="M70 125 C160 125 180 182 260 182" stroke="${G}" stroke-width="4" fill="none"/>`
+ +bx(264,54,190,32,TN,LN,'сценарий A',{c:MT})+bx(264,109,190,32,TN,LN,'сценарий B',{c:MT})+bx(264,166,190,32,'#fff7e6',G,'резкий рост цен на нефть',{s:12})+tx(474,168,'1973: так и вышло,',{w:700,s:13})+tx(474,186,'план действий',{s:13,c:MT})+tx(474,204,'уже был готов',{s:13,c:MT}),'Shell: сценарное планирование'),
+(()=>{let b=hd(20,32,'Target в Канаде, 2013–2015');for(let r=0;r<6;r++)for(let c=0;c<11;c++)b+=`<circle cx="${30+c*15}" cy="${58+r*15}" r="5" fill="${C1}"/>`;b+=tx(20,160,'сотня с лишним магазинов сразу,',{c:MT,s:13})+tx(20,178,'сбои поставок, пустые полки',{c:MT,s:13})+no(32,208,'2015: закрыты все 133')+div+hd(340,32,'Поэтапный вход');
+ [['пилот','1 город'],['критерии','успеха'],['расширение','по данным']].forEach((s,i)=>{const x=340+i*100;b+=bx(x,60,88,56,i==2?'#fff7e6':TN,i==2?G:C1)+tx(x+44,84,s[0],{a:'middle',s:12,w:700})+tx(x+44,102,s[1],{a:'middle',s:12,c:MT});if(i<2)b+=ar(x+89,88,x+99,88)});
+ b+=tx(340,150,'ошибка пилота стоит недели,',{c:MT,s:13})+tx(340,168,'а не всей страны',{c:MT,s:13})+ok(352,208,'риск ограничен');return svg(b,'Target в Канаде против поэтапного входа')})()];
 const csb=$('#csb'),csp=$('#csp');
 function showCase(i){csb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const c=CS[i];
- csp.innerHTML=`<h3>${i+1}. ${esc(R[i][0])}</h3><div class="csg"><div class="bad"><h4>Если этого не сделать</h4><p>${esc(c.bad)}</p></div><div><h4>Пример: ${esc(c.ex[0])}</h4><p>${esc(c.ex[1])}</p><p class="src">Источник: <a href="${c.src[1]}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p></div></div>`;}
-CS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.title=R[i][0];b.setAttribute('aria-controls','csp');b.addEventListener('click',()=>showCase(i));csb.append(b)});showCase(0);
-$('#res').innerHTML=R.map((r,i)=>`<details class="res"><summary><span class="n">${i+1}</span><span class="t">${esc(r[0])}</span></summary><div class="body"><div><p>${esc(r[1])}</p><span class="when">Готово к концу недели ${r[2]}</span></div><div><h4>Методы</h4><div class="chips">${r[3].map(id=>`<a href="${CAT}${id}">${esc(M[id]||id)}</a>`).join('')}</div><h4 class="sm">Материалы Soilmark</h4><div class="chips">${SR[i].map(k=>`<a class="ext" href="${D}${S[k][1]}/view" target="_blank" rel="noopener">${esc(S[k][0])} ↗</a>`).join('')}</div></div></div></details>`).join('');
+ csp.innerHTML=`<h3>${i+1}. ${esc(R[i][0])}</h3>${ILL[i]}<div class="csg"><div class="bad"><h4>Если этого не сделать</h4><p>${esc(c.bad)}</p></div><div><h4>Пример: ${esc(c.ex[0])}</h4><p>${esc(c.ex[1])}</p><p class="src">Источник: <a href="${c.src[1]}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p></div></div>`;}
+CS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span>${i+1}</span>${esc(c.ex[0])}`;b.title=R[i][0];b.setAttribute('aria-controls','csp');b.addEventListener('click',()=>showCase(i));csb.append(b)});showCase(0);
+const IC=[
+'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16M3 12h18"/>',
+'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/>',
+'<path d="M4 5h16v10H9l-5 4V5z"/><path d="M9 10h6"/>',
+'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7 6 16M13 7l5 9M7.5 18h9"/>',
+'<path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+'<rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><rect x="8.5" y="14" width="7" height="6" rx="1"/><path d="M6.5 10v2h11v-2M12 12v2"/>',
+'<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3z"/>',
+'<path d="M4 12h6M10 12l9-7M10 12h9M10 12l9 7"/><circle cx="4" cy="12" r="1.5"/>',
+'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'];
+const ico=i=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg>`;
+$('#res').innerHTML=R.map((r,i)=>`<details class="res"><summary>${ico(i)}<span class="n">${i+1}</span><span class="t">${esc(r[0])}<small>Неделя ${r[2]}</small></span></summary><div class="body"><div><p>${esc(r[1])}</p><span class="when">Готово к концу недели ${r[2]}</span></div><div><h4>Методы</h4><div class="chips">${r[3].map(id=>`<a href="${CAT}${id}">${esc(M[id]||id)}</a>`).join('')}</div><h4 class="sm">Материалы Soilmark</h4><div class="chips">${SR[i].map(k=>`<a class="ext" href="${D}${S[k][1]}/view" target="_blank" rel="noopener">${esc(S[k][0])} ↗</a>`).join('')}</div></div></div></details>`).join('');
 // допущения
 $('#ass').innerHTML=A.map((a,i)=>`<div class="card"><p class="q">${esc(a[0])}</p><button type="button" aria-expanded="false" aria-controls="a${i}">Как проверим</button><p class="a" id="a${i}" hidden>${esc(a[1])}</p></div>`).join('');
 $('#ass').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=document.getElementById(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);p.hidden=o;b.textContent=o?'Как проверим':'Скрыть'});
