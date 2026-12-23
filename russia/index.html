@@ -38,7 +38,7 @@ summary::after{content:"+";flex:none;width:22px;text-align:center;font-size:24px
 summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 .n{font-variant-numeric:lining-nums;font-size:44px;line-height:.85;color:var(--gold);width:44px;flex:none}
 .body{padding:0 0 22px 60px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.body h4{font-size:14px;color:var(--mut);margin-bottom:6px}
+.body h4{font-size:14px;color:var(--mut);margin-bottom:6px}.body h4.sm{margin-top:16px}.chips a.ext{border-style:dashed}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1.5px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600}.chips a:hover{border-color:var(--gold)}
 .when{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;background:var(--tint);border-radius:4px;padding:4px 10px}
 /* допущения */
@@ -83,7 +83,7 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 
 <section class="band"><h2>На чём строим работу</h2>
 <div class="out">
-<div><h3>Готовое исследование рынка</h3><p>Данные о спросе, конкурентах, ассортименте, ценах, экспертные интервью и финансовая модель уже собраны. Рынок заново не изучаем, а превращаем эти данные в решения, поэтому вложения в исследование работают дальше.</p></div>
+<div><h3>Исследование Soilmark</h3><p>Агентство Soilmark уже собрало данные о спросе, конкурентах, ассортименте и ценах, провело экспертные интервью и построило финансовую модель. Рынок заново не изучаем, а превращаем эти данные в решения. Каждый документ работает на конкретный результат: ссылки на них есть в каждом пункте выше, все материалы лежат в <a href="https://drive.google.com/drive/folders/1j-8PM3TP9Z2YbwUz3HMOQSHBrdhLyPbz" target="_blank" rel="noopener">общей папке</a>.</p></div>
 <div><h3>Опыт Recount в Грузии</h3><p>Оффер «самая дешёвая корзина», связка SEO и недорогой рекламы, подключение магазинов по API, тендеры. Проверяем, что переносится в Россию напрямую, что адаптировать, от чего отказаться. В Грузии заказы во многом идут по телефону, а в России покупатель привык заказывать на сайте.</p></div>
 <div><h3>Параллельно с Грузией</h3><p>Диагностику Recount в Грузии ведёт та же команда. Это отдельные проекты, но выводы о платформе и процессах сразу работают в обоих. Сроки российского проекта от грузинского не зависят.</p></div>
 <div><h3>Одна модель для всех исполнителей</h3><p>Готовая модель становится общим ТЗ для разработчиков, маркетологов и подрядчиков по рекламе. Когда все получают задачу из одной модели, работы не дублируются и не расходятся.</p></div>
@@ -138,7 +138,10 @@ W.forEach((w,i)=>{const b=document.createElement('button');b.className='wkb';b.t
 const mile=document.createElement('div');mile.className='mile';mile.innerHTML='<i><b>4 января</b> старт</i><i><b>до 15 января</b> первые задачи разработчикам</i><i><b>22 января</b> полное ТЗ</i><i><b>29 января</b> решение о запуске</i>';
 tl.append(mile,det);showWeek(0);
 // результаты
-$('#res').innerHTML=R.map((r,i)=>`<details class="res"><summary><span class="n">${i+1}</span><span class="t">${esc(r[0])}</span></summary><div class="body"><div><p>${esc(r[1])}</p><span class="when">Готово к концу недели ${r[2]}</span></div><div><h4>Методы</h4><div class="chips">${r[3].map(id=>`<a href="${CAT}${id}">${esc(M[id]||id)}</a>`).join('')}</div></div></div></details>`).join('');
+const D='https://drive.google.com/file/d/';
+const S={market:['Первичный анализ рынка','1ubbu1pXOg916NCQZTlZLFt612fFBBwxt'],interviews:['Экспертные интервью','1uc2Z_R4GLc_i29lJ1m8x110EkWsmCqDZ'],assort:['Ассортимент','1wgBUU_KvLEEwSnhWr8Wk5Mta83Ro7Kp1'],summary:['Резюме этапа 2','1MxNBGvbIHEho1auY6OsGsmC8Nntd1HcK'],check:['Сверка этапа','1iATWATodSWolzHB94-L5TAY33vZ19ZRb'],req:['Карта требований','1QkWHO8EnaLBOUUUR_kZ8qfvppazu73sP'],fin:['Финансовая модель','1mZQHdfm7D8dQtOTULWf_GNy8jZkiKv5y']};
+const SR=[['market','summary','fin'],['check','interviews','fin'],['interviews','assort'],['market','assort'],['req','assort'],['interviews','req'],['market','summary'],['fin','summary'],['summary']];
+$('#res').innerHTML=R.map((r,i)=>`<details class="res"><summary><span class="n">${i+1}</span><span class="t">${esc(r[0])}</span></summary><div class="body"><div><p>${esc(r[1])}</p><span class="when">Готово к концу недели ${r[2]}</span></div><div><h4>Методы</h4><div class="chips">${r[3].map(id=>`<a href="${CAT}${id}">${esc(M[id]||id)}</a>`).join('')}</div><h4 class="sm">Материалы Soilmark</h4><div class="chips">${SR[i].map(k=>`<a class="ext" href="${D}${S[k][1]}/view" target="_blank" rel="noopener">${esc(S[k][0])} ↗</a>`).join('')}</div></div></div></details>`).join('');
 // допущения
 $('#ass').innerHTML=A.map((a,i)=>`<div class="card"><p class="q">${esc(a[0])}</p><button type="button" aria-expanded="false" aria-controls="a${i}">Как проверим</button><p class="a" id="a${i}" hidden>${esc(a[1])}</p></div>`).join('');
 $('#ass').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=document.getElementById(b.getAttribute('aria-controls'));const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);p.hidden=o;b.textContent=o?'Как проверим':'Скрыть'});
