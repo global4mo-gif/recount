@@ -55,6 +55,9 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 .need input:checked+span{opacity:.55;text-decoration:line-through}
 .prog{margin-top:12px;font-weight:700}
 .smh{margin-top:44px;font-size:22px}.smt-wrap{overflow-x:auto;margin-top:14px}.smt{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}.smt th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--head)}.smt td{vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}.smt td:first-child{font-weight:700;width:28%}.smt a{color:var(--deep);font-weight:600;white-space:nowrap}
+.cs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.cs button{min-width:48px;min-height:48px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:24px;font:inherit;font-weight:700;cursor:pointer;padding:0 16px}.cs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.csp{margin-top:20px;background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:26px}.csp h3{font-size:22px}.csg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}.csg h4{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}.csg .bad h4{color:light-dark(#a3361b,#ff9b7d)}.csg .good h4{color:var(--gold)}.csg p+p{margin-top:8px}.csg .src{font-size:14px;color:var(--mut)}.csg .src a{color:inherit}
+@media(max-width:860px){.csg{grid-template-columns:1fr}}
 .out{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.out h3{border-top:2px solid var(--head);padding-top:12px}.out p{margin-top:6px}
 /* цена */
 .price{background:var(--deep);color:#fff;padding-bottom:110px}.price h2{color:#fff}
@@ -77,6 +80,11 @@ summary:hover .t{text-decoration:underline;text-underline-offset:3px}
 <section class="band"><h2>Что вы получите</h2>
 <p class="lead">Девять рабочих документов, по которым можно сразу ставить задачи команде и подрядчикам. Нажмите на результат: увидите, что в нём, когда он будет готов и какими методами мы его делаем. Методы открываются в каталоге.</p>
 <div id="res"></div></section>
+
+<section class="band" id="why"><h2>Что это даст на практике</h2>
+<p class="lead">Каждый результат решает конкретную проблему. Выберите номер: что бывает без этого инструмента, как он сработал или не сработал у известных компаний и что он даст Recount в России.</p>
+<div class="cs" id="csb" role="group" aria-label="Результат"></div>
+<div class="csp" id="csp" aria-live="polite"></div></section>
 
 <section class="band tint"><h2>Что проверяем до вложений</h2>
 <p class="lead">Модель стоит на допущениях. Самые рискованные мы проверяем на интервью и в расчётах, пока это дёшево. Вот примеры, с которых начнём.</p>
@@ -146,6 +154,47 @@ const S={market:['Первичный анализ рынка','1ubbu1pXOg916NCQZ
 const SR=[['market','summary','fin'],['check','interviews','fin'],['interviews','assort'],['market','assort'],['req','assort'],['interviews','req'],['market','summary'],['fin','summary'],['summary']];
 const TK=['Объём рынка, выводы исследования, структура доходов и затрат','Открытые вопросы, допущения финмодели, сомнения экспертов','Первые гипотезы о клиенте и вопросы для наших интервью','Механика RECOUNT.GE, 20 российских сервисов, поставщики и категории','Стартовый список требований к платформе','Как работают бригады и магазины, требования к процессам','Конкуренты, их маркетинг и свободные ниши','Финмодель как основа трёх сценариев и бюджетов','Сверяем решение с выводами исследования'];
 $('#smt').innerHTML=R.map((r,i)=>`<tr><td>${i+1}. ${esc(r[0])}</td><td>${SR[i].map(k=>`<a href="${D}${S[k][1]}/view" target="_blank" rel="noopener">${esc(S[k][0])}</a>`).join(', ')}</td><td>${esc(TK[i])}</td></tr>`).join('');
+const CS=[
+{bad:'Каждый держит в голове свою модель. Разработчики строят одно, маркетинг продаёт другое, бюджет считают по третьему. Расхождение видно только тогда, когда деньги уже потрачены.',
+ ex:['Webvan и Instacart','Webvan в США привлекла больше 800 млн долларов, построила собственные склады и автопарк под доставку продуктов, не доказав спрос, и обанкротилась в 2001 году. Instacart вышла на тот же рынок с другой моделью: без складов, курьеры покупают в уже работающих магазинах. Технология похожая, а модель разная, и результат противоположный.'],
+ src:['Webvan','https://en.wikipedia.org/wiki/Webvan'],
+ rc:'Recount тоже может жить без своих складов, на остатках магазинов-партнёров. Модель на одной странице показывает, откуда деньги и где затраты, и не даёт незаметно сползти в дорогую схему «свой склад, своя доставка».'},
+{bad:'Главные предположения проверяются уже после запуска, на живых деньгах. Когда выясняется, что одно из них неверно, бюджет уже потрачен на всё остальное.',
+ ex:['Zappos и Quibi','Основатель Zappos в 1999 году не закупал обувь. Он фотографировал пары в местных магазинах, выкладывал на сайт и покупал только после заказа. Так он почти бесплатно проверил главное: будут ли люди покупать обувь онлайн. Quibi в 2020 году собрала около 1,75 млрд долларов на короткие сериалы для телефона, не проверив, готовы ли зрители за это платить, и закрылась меньше чем через год.'],
+ src:['Quibi','https://en.wikipedia.org/wiki/Quibi'],
+ rc:'Допущение «бригады уйдут от своего поставщика» проверяем на 10 реальных сметах вручную, ещё до разработки. Если не подтвердится, меняем клиента или оффер, пока это стоит недели, а не миллионы.'},
+{bad:'Улучшаем то, что клиенту не важно: дизайн, ширину каталога, скидки. А он уходит, потому что материалы приехали не к началу смены.',
+ ex:['Молочный коктейль Клейтона Кристенсена','Сеть фастфуда пыталась поднять продажи коктейлей, меняя вкус по опросам, и ничего не менялось. Исследователи Кристенсена увидели, что большую часть коктейлей покупают утром водители, которым нужно чем-то занять долгую дорогу. Когда продукт стали улучшать под эту «работу», а не под вкусы, продажи пошли вверх.'],
+ src:['Harvard Business School','https://www.library.hbs.edu/working-knowledge/clay-christensens-milkshake-marketing'],
+ rc:'Бригадир, скорее всего, «нанимает» сервис не за дешевизну, а чтобы объект не простаивал. Тогда сильный оффер звучит иначе: «всё по смете к 8 утра, одним счётом, и дешевле, чем вы платите сейчас».'},
+{bad:'Задача «курицы и яйца»: магазины не подключаются без покупателей, покупатели не приходят без магазинов. Площадка тратит деньги на обе стороны сразу и не набирает ни одной.',
+ ex:['Faire','Оптовый маркетплейс Faire соединяет небольшие магазины с производителями. Чтобы магазины решились заказывать у незнакомых брендов, площадка взяла риск на себя: отсрочка платежа на 60 дней и бесплатный возврат первого заказа. Магазины пошли, а за ними и производители.'],
+ src:['Lightspeed о Faire','https://www.lsvp.com/stories/the-secret-to-faires-success-think-global-shop-local'],
+ rc:'Канва показывает, какую сторону привлекать первой, какой стимул ей дать и кто несёт риск. Например, гарантия цены для бригады или бесплатное подключение для магазина.'},
+{bad:'Разработчики заняты функциями, которые не приносят денег, а нужное для первых продаж откладывается. Запуск сдвигается на месяцы.',
+ ex:['Burbn и Instagram','В 2010 году приложение Burbn умело всё: отметки в местах, планы на вечер, фотографии. Основатели заметили, что люди пользуются только фото, вырезали остальное и выпустили Instagram. Миллион пользователей он набрал примерно за два месяца.'],
+ src:['Instagram','https://en.wikipedia.org/wiki/Instagram'],
+ rc:'У каждой доработки в ТЗ есть оценка влияния на доход. Сначала то, без чего нельзя продать: оплата, банки, регистрация, роли. Остальное потом, по данным пилота.'},
+{bad:'Заказ теряется между менеджером, магазином и доставкой. Чем больше заказов, тем больше хаоса, а нанимать людей приходится вслепую.',
+ ex:['Katerra','Стартап Katerra привлёк больше 2 млрд долларов, чтобы перестроить строительство в США, и взялся делать сам почти всё: проектирование, заводы, стройку. Операционная сложность росла быстрее выручки, и в 2021 году компания обанкротилась.'],
+ src:['Katerra','https://en.wikipedia.org/wiki/Katerra'],
+ rc:'В Грузии большая часть заказов идёт по телефону. Заранее решаем, что делает человек, а что ИИ, сколько людей нужно на каждые 100 заказов и что площадка не берёт на себя вообще.'},
+{bad:'«Ещё один маркетплейс стройматериалов» рядом с крупными сетями. Чтобы его заметили, нужен большой рекламный бюджет, а клиент всё равно не понимает, почему здесь лучше.',
+ ex:['Skyscanner','Skyscanner не продаёт билеты сам. Он сравнивает цены у многих продавцов и обещает одно: найти дешевле. Одна понятная мысль позволила ему расти рядом с авиакомпаниями и турагентствами, а не соревноваться с ними в их игре.'],
+ src:['Skyscanner','https://en.wikipedia.org/wiki/Skyscanner'],
+ rc:'У Recount уже есть такая мысль: «самая дешёвая корзина по вашей смете». Проверяем, работает ли она в России, и строим на ней всю коммуникацию.'},
+{bad:'Есть один план, где всё идёт хорошо. Когда цифры отклоняются, решения принимают в спешке, и деньги продолжают уходить по инерции.',
+ ex:['Shell','В начале 1970-х группа сценарного планирования Shell проработала вариант резкого скачка цен на нефть. Когда в 1973 году он случился, компания отреагировала быстрее большинства конкурентов, потому что заранее продумала свои действия.'],
+ src:['Polytechnique Insights','https://polytechnique-insights.com/en/columns/society/case-study-how-shell-anticipated-the-1973-oil-crisis'],
+ rc:'Три сценария, осторожный, базовый и быстрый, и заранее оговорённые точки решения. Например: если к третьему месяцу заказов меньше заданного числа, меняем канал или сегмент, а не добавляем бюджет.'},
+{bad:'Решение о запуске принимают разом и с размахом. Ошибки, которые на пилоте стоили бы недели, становятся системными.',
+ ex:['Target в Канаде','В 2013 году американская сеть Target вошла в Канаду сразу сотней с лишним магазинов. Сбои в поставках и пустые полки отпугнули покупателей, и в 2015 году компания закрыла все 133 магазина и ушла из страны с многомиллиардными потерями.'],
+ src:['Target','https://corporate.target.com/press/release/2015/01/target-corporation-announces-plans-to-discontinue-canadian-operations'],
+ rc:'На итоговой встрече решаем не «запускаемся или нет», а как идёт пилот: один город, один сегмент, критерии успеха и условия, при которых расширяемся.'}];
+const csb=$('#csb'),csp=$('#csp');
+function showCase(i){csb.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const c=CS[i];
+ csp.innerHTML=`<h3>${i+1}. ${esc(R[i][0])}</h3><div class="csg"><div class="bad"><h4>Если этого не сделать</h4><p>${esc(c.bad)}</p></div><div><h4>Пример: ${esc(c.ex[0])}</h4><p>${esc(c.ex[1])}</p><p class="src">Источник: <a href="${c.src[1]}" target="_blank" rel="noopener">${esc(c.src[0])}</a></p></div><div class="good"><h4>Что это даст Recount</h4><p>${esc(c.rc)}</p></div></div>`;}
+CS.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.title=R[i][0];b.setAttribute('aria-controls','csp');b.addEventListener('click',()=>showCase(i));csb.append(b)});showCase(0);
 $('#res').innerHTML=R.map((r,i)=>`<details class="res"><summary><span class="n">${i+1}</span><span class="t">${esc(r[0])}</span></summary><div class="body"><div><p>${esc(r[1])}</p><span class="when">Готово к концу недели ${r[2]}</span></div><div><h4>Методы</h4><div class="chips">${r[3].map(id=>`<a href="${CAT}${id}">${esc(M[id]||id)}</a>`).join('')}</div><h4 class="sm">Материалы Soilmark</h4><div class="chips">${SR[i].map(k=>`<a class="ext" href="${D}${S[k][1]}/view" target="_blank" rel="noopener">${esc(S[k][0])} ↗</a>`).join('')}</div></div></div></details>`).join('');
 // допущения
 $('#ass').innerHTML=A.map((a,i)=>`<div class="card"><p class="q">${esc(a[0])}</p><button type="button" aria-expanded="false" aria-controls="a${i}">Как проверим</button><p class="a" id="a${i}" hidden>${esc(a[1])}</p></div>`).join('');
