@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стратегическая сессия Recount</title>
+<meta name="claude:search" content="План и метод стратегической сессии Recount для всех участников: ход встречи по минутам, зачем нужен каждый шаг, какие вопросы звучат, анкета до встречи, правила и что будет после. Есть режим ведения с таймером по шагам. Повестка, сценарий, гид участника.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1819);--ink:light-dark(#18272a,#edf2f1);--mut:light-dark(#516265,#a9b8b8);--line:light-dark(#cfdbd9,#2c3f41);--deep:light-dark(#1b3a40,#17343a);--tint:light-dark(#edf3f2,#162527);--gold:light-dark(#8f6510,#e0b456);--head:light-dark(#1b3a40,#edf2f1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol{margin:0}h1,h2,.n{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+h1{font-size:clamp(38px,5.4vw,56px);line-height:1;text-wrap:balance}h2{font-size:clamp(32px,4.2vw,46px);line-height:1.05;color:var(--head)}h3{font-size:22px;line-height:1.3;font-weight:800}h4{font-size:15px;font-weight:700;color:var(--mut)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(32px,5vw,60px) max(16px,calc((100vw - 1200px)/2),4vw)}.tint{background:var(--tint)}
+.lead{font-size:18px;max-width:46em;margin-top:14px}
+header{background:var(--deep);color:#fff}
+.way{list-style:none;padding:0;margin-top:32px;display:flex;gap:4px}
+.way a{display:block;height:100%;padding:12px 8px 14px;background:#ffffff1c;color:#fff;text-decoration:none;border-top:5px solid #e8bd5c;line-height:1.3;font-weight:700;font-size:14px}.way a:hover{background:#ffffff33}
+.way small{display:block;font-size:14px;font-weight:500;color:#dbe6e5}.way .br a{border-color:#ffffff55}.way .on a{background:#e8bd5c;color:#18272a}.way .on small{color:#18272a}
+.fin{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:24px}.fin span{color:#dbe6e5;font-size:15px}
+button{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:#e8bd5c;color:#18272a;font:700 16px Manrope,system-ui,sans-serif;cursor:pointer}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}.four>div{border-top:2px solid var(--head);padding-top:12px}.four h3{font-size:18px}.four p{margin-top:6px;color:var(--mut)}
+.b{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:16px 36px;border-top:2px solid var(--head);margin-top:32px;padding-top:22px}
+.n{font-size:48px;line-height:.9;color:var(--gold);font-variant-numeric:lining-nums}.b .min{font-weight:700}.b .min small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.why{margin-top:8px}.b.on{border-top:6px solid var(--gold)}.now{display:none;margin-top:8px;padding:3px 10px;border-radius:4px;background:var(--gold);color:var(--bg);font-size:14px;width:max-content}.on .now{display:block}
+.steps{list-style:none;padding:0;margin-top:10px}.steps li{position:relative;padding:0 0 12px 28px}.steps li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border:2.5px solid var(--gold);border-radius:50%}.steps li:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:21px;bottom:-3px;border-left:2px solid var(--line)}.steps b{color:var(--gold);white-space:nowrap}
+.ask{background:var(--tint);border-radius:6px;padding:18px 20px}.ask ol{padding-left:22px;margin-top:8px}.ask li{padding:5px 0;font-weight:600}
+.get{margin-top:14px;font-size:15px}.b h4{margin-top:16px}.b .ask h4,.b h4.f{margin-top:0}
+.brk{display:flex;gap:16px;align-items:baseline;border-top:2px dashed var(--line);margin-top:32px;padding-top:18px;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px;margin-top:26px}.two ol,.two ul{padding-left:22px;margin-top:10px}.two li{padding:5px 0}
+.ex{margin-top:20px;display:grid;gap:12px}.ex div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 78px;gap:14px;align-items:center;font-size:15px}.ex i{display:block;height:16px;border-radius:3px;background:var(--gold)}
+.sc{margin-top:22px}.sc .ln{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--gold),var(--line),var(--head));margin:44px 0 10px}.sc .ln b{position:absolute;bottom:20px;transform:translateX(-50%);font-size:14px;white-space:nowrap}.sc .ln b::after{content:"";position:absolute;left:50%;top:22px;height:18px;border-left:3px solid var(--ink)}.sc p{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.note{color:var(--mut);font-size:15px;margin-top:12px}
+.live{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px max(16px,calc((100vw - 1200px)/2),4vw);background:var(--deep);color:#fff;border-top:3px solid #e8bd5c}.live[hidden]{display:none}
+.live strong{flex:1 1 200px}.live time{font:700 26px/1 Manrope,sans-serif;font-variant-numeric:tabular-nums;min-width:88px;text-align:right}.live .late{color:#ffb8ad}.live button{min-height:44px;padding:0 16px}.live .g{background:#ffffff26;color:#fff}
+body.run{padding-bottom:130px}
+@media(max-width:900px){.way{flex-direction:column}.way li{flex:none!important}.way a{display:flex;justify-content:space-between;gap:12px;border-top:0;border-left:5px solid #e8bd5c;min-height:44px}.four{grid-template-columns:1fr 1fr}.b{grid-template-columns:minmax(0,1fr)}.b .side{display:flex;gap:16px;align-items:center}.now{margin:0}}
+@media(max-width:600px){.four,.two{grid-template-columns:minmax(0,1fr)}.ex div{grid-template-columns:minmax(0,1fr) 78px}.ex div>span:first-child{grid-column:1/-1}.live strong{flex-basis:100%}.live{gap:8px}.live time{min-width:64px;font-size:22px;text-align:left}.live button{padding:0 8px;font-size:14px}#stop{min-width:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="band"><h1>Стратегическая сессия Recount</h1>
+<p class="lead">За 2,5 часа собственники и руководители договариваются, каким должен стать Recount, что мешает расти и что менять в первую очередь. Здесь весь ход встречи: что происходит, зачем и какие вопросы прозвучат.</p>
+<ol class="way" id="way"></ol>
+<div class="fin"><button type="button" id="go">Начать сессию с таймером</button><span>Для ведущего: внизу появятся текущий шаг и оставшееся время.</span></div></header>
+<main>
+<section class="band"><h2>Зачем мы собираемся</h2>
+<p class="lead">Стратегия и знания сейчас живут в головах партнёров. Сессия впервые переносит их на бумагу и показывает, где вы видите бизнес одинаково, а где по-разному.</p>
+<div class="four">
+<div><h3>Карта запросов и болей</h3><p>Главное, что мешает расти, вашими словами и по порядку важности.</p></div>
+<div><h3>Видение на 12–24 месяца</h3><p>Каким вы хотите видеть Recount и где ваши взгляды расходятся.</p></div>
+<div><h3>Границы перемен</h3><p>Что остаётся как есть и сколько системы достаточно на вашей стадии.</p></div>
+<div><h3>Список гипотез</h3><p>Предположения, которые мы затем проверим в интервью и на данных.</p></div></div></section>
+<section class="band tint"><h2>До встречи: анкета на 15 минут</h2>
+<p class="lead">Каждый отвечает отдельно и не обсуждает ответы с другими. Мы сводим их до сессии и сразу начинаем с расхождений, а не с пересказа.</p>
+<div class="two" id="form"></div></section>
+<section class="band"><h2>Как проходит сессия</h2>
+<p class="lead">Почти каждый шаг устроен одинаково: сначала каждый пишет сам, потом сравниваем, потом решаем. Так слышно всех, а не только того, кто говорит первым.</p>
+<div id="blocks"></div></section>
+<section class="band tint"><h2>Как устроены два главных приёма</h2>
+<div class="two"><div><h3>Голосование за приоритеты</h3><p class="note">У каждого пять голосов. Их можно раздать разным темам или отдать одной до трёх. Голосуем одновременно, собственник и менеджер имеют равный вес.</p>
+<div class="ex" id="ex"></div><p class="note">Пример с условными данными, чтобы показать приём. Темы и голоса определите вы.</p></div>
+<div><h3>Шкала «хаос — бюрократия»</h3><p class="note">Каждый ставит две отметки: где компания сейчас и где ей стоит быть через год. Расстояние между ними показывает, сколько порядка нужно добавить.</p>
+<div class="sc"><div class="ln"><b style="left:22%">Сейчас</b><b style="left:55%">Через год</b></div><p><span>Хаос</span><span>Бюрократия</span></p></div><p class="note">Положение отметок условное. Правильного ответа нет: слишком много правил тормозит так же, как их отсутствие.</p></div></div></section>
+<section class="band"><h2>Правила и роли</h2><div class="two">
+<div><h3>Договоримся на берегу</h3><ul><li>Говорим о процессах и решениях, а не о том, кто виноват.</li><li>Приводим последний реальный случай вместо «обычно» и «всегда».</li><li>Собственники высказываются последними, чтобы не задавать ответ остальным.</li><li>Несогласие записываем: это результат, а не помеха.</li><li>Решения и доработки сегодня не придумываем. Идеи складываем в отдельный список.</li><li>Телефоны и почту откладываем до перерыва.</li></ul></div>
+<div><h3>Кто что делает</h3><ul><li><b>Участники</b> отвечают, сравнивают и голосуют. Это собственники и те, кто ведёт продажи, магазины и платформу.</li><li><b>Ведущий</b> задаёт вопросы, следит за временем и не подсказывает ответы.</li><li><b>Помощник</b> записывает формулировки дословно и показывает их на экране.</li></ul>
+<h3 style="margin-top:22px">Что не обсуждаем</h3><ul><li>Подробный план и ТЗ: они появятся после проверки фактов.</li><li>Выход на другие рынки: это отдельная работа.</li></ul></div></div></section>
+<section class="band tint"><h2>Что будет после</h2><div class="four">
+<div><h3>До 2 рабочих дней</h3><p>Присылаем всем участникам карту запросов и болей с итогами голосования.</p></div>
+<div><h3>Неделя 1</h3><p>Проводим интервью и разметку звонков. Проверяем в них гипотезы сессии.</p></div>
+<div><h3>Неделя 2</h3><p>Сверяем выводы с выгрузкой заказов и обсуждаем доработки с разработчиками.</p></div>
+<div><h3>Итоговая встреча</h3><p>Показываем, где общее представление совпало с фактами, а где нет, и вместе решаем, что делать первым.</p></div></div></section>
+</main>
+<div class="live" id="live" hidden role="region" aria-label="Ведение сессии"><strong id="lt"></strong><time id="tm"></time><button type="button" class="g" id="prev">Назад</button><button type="button" class="g" id="pause">Пауза</button><button type="button" id="next">Дальше</button><button type="button" class="g" id="stop" aria-label="Закрыть таймер">×</button></div>
+<script>{
+const $=i=>document.getElementById(i);
+// название, минуты, что происходит, зачем, ход [минуты, действие], вопросы, что получаем
+const B=[
+['Начало',10,'Договариваемся о цели, правилах и о том, как будут использованы ответы.','Чтобы все понимали, чего ждать от встречи, и говорили откровенно.',[['3 мин','Ведущий называет цель и показывает ход сессии.'],['5 мин','Каждый одной фразой отвечает, чего ждёт от встречи.'],['2 мин','Принимаем правила.']],['Что должно произойти сегодня, чтобы вы сказали: время потрачено не зря?','О чём обязательно нужно поговорить?'],'ожидания участников и общие правила'],
+['Видение',25,'Каждый отдельно описывает Recount через 12–24 месяца. Затем сравниваем ответы.','Если собственники представляют цель по-разному, любой порядок внутри компании будет тянуть в разные стороны.',[['5 мин','Каждый пишет сам, молча.'],['10 мин','По очереди читаем вслух, без обсуждения.'],['10 мин','Отмечаем, что совпало, и разбираем расхождения.']],['Представьте, что прошло два года и всё получилось. Что изменилось в Recount?','По каким трём цифрам вы это поймёте?','Чем лично вы тогда занимаетесь, а чем уже нет?','От чего вы готовы отказаться ради этого?'],'видение на 12–24 месяца и список расхождений'],
+['Что мешает расти',35,'Собираем всё, что тормозит компанию, группируем по темам и голосуем за главное.','Проблем всегда больше, чем сил. Голосование помогает выбрать те, с которых стоит начать.',[['5 мин','Каждый выписывает от трёх до пяти помех.'],['10 мин','Называем их по кругу и приводим случай из жизни.'],['10 мин','Собираем похожие в темы и даём темам названия.'],['5 мин','Голосуем.'],['5 мин','Обсуждаем первые три места.']],['Что за последний месяц отняло больше всего сил и времени?','Где мы теряем заказы, магазины или деньги? Вспомните последний случай.','Почему покупатель звонит, вместо того чтобы оформить заказ на сайте?','Что сломается первым, если заказов станет вдвое больше?','Какую проблему мы уже пытались решить и почему не вышло?'],'карта болей по порядку важности'],
+['Перерыв',10],
+['Что должно измениться',30,'Формулируем запросы на ближайшие три месяца и договариваемся, что не трогаем.','Порядок не должен убить скорость. Поэтому границы перемен определяем раньше, чем сами перемены.',[['5 мин','Каждый пишет один главный запрос на три месяца.'],['10 мин','Сравниваем запросы с главными болями.'],['10 мин','Отмечаем себя на шкале «хаос — бюрократия».'],['5 мин','Записываем, что остаётся как есть.']],['Что должно стать другим уже через три месяца?','Что у нас работает хорошо и чего нельзя потерять?','Где не хватает правил, а где лишние правила только помешают?','Какие перемены команда сейчас не потянет?'],'запросы на три месяца и границы перемен'],
+['Кто принимает решения',25,'Берём недавние решения и смотрим, кто принял их на самом деле.','Так видно, где работа ждёт собственника и что можно передать команде без риска.',[['5 мин','Каждый вспоминает три решения прошлой недели.'],['10 мин','Раскладываем их: решил собственник, решила команда, непонятно кто.'],['10 мин','Выбираем решения, которые можно передать, и условия для этого.']],['Какие решения на прошлой неделе не могли принять без собственника?','Что остановится, если собственники на две недели выпадут из работы?','За что отвечают сразу двое, а за что никто?','Что должно появиться, чтобы вы спокойно передали это решение?'],'черновик списка решений: что остаётся и что передаём'],
+['Договорённости',15,'Проговариваем итоги и называем, что проверяем дальше.','Чтобы после встречи у каждого была одна и та же картина, а не своя версия.',[['5 мин','Ведущий читает итоги вслух, участники поправляют.'],['5 мин','Отмечаем, что из сказанного факт, а что предположение.'],['5 мин','Назначаем людей и даты.']],['По каким признакам вы поймёте, что диагностика удалась?','В каких выводах вы уверены меньше всего?','Какие ограничения по людям, времени и бюджету нам учесть?','С кем ещё обязательно нужно поговорить?'],'критерии успеха, список гипотез, ответственные и сроки']];
+const F=['Чем вы занимаетесь в Recount и за что отвечаете?','Что в компании работает хорошо?','Что сильнее всего тормозит работу?','Какая проблема возвращается снова и снова?','Какие решения вам приходится принимать лично, хотя не хотелось бы?','Каких решений вы ждёте от других и как долго?','Почему, по-вашему, покупатели чаще звонят, чем заказывают на сайте?','Что мешает подключать магазины быстрее?','По каким цифрам вы понимаете, что неделя была удачной?','Каким вы видите Recount через 12–24 месяца?','Что нельзя потерять, когда мы будем наводить порядок?','Если изменить только одно за три месяца, то что?'];
+const X=[['Решения ждут собственников',6],['Нет единого порядка подключения магазинов',4],['Много звонков о наличии товара',3],['Непонятно, кто отвечает за цены на сайте',2]];
+let t=0;const at=B.map(b=>{const s=t;t+=b[1];return s}),hm=m=>`${m/60|0}:${String(m%60).padStart(2,'0')}`;
+$('way').innerHTML=B.map((b,i)=>`<li id="w${i}" class="${b[2]?'':'br'}" style="flex:${Math.max(b[1],22)}"><a href="#b${i}">${b[0]}<small>${b[1]} мин</small></a></li>`).join('');
+let k=0;$('blocks').innerHTML=B.map((b,i)=>b[2]?`<article class="b" id="b${i}"><div class="side"><div class="n">${++k}</div><p class="min">${b[1]} минут<small>${hm(at[i])}–${hm(at[i]+b[1])}</small></p><span class="now">Сейчас</span></div><div><h3>${b[0]}</h3><p class="why">${b[2]}</p><h4>Зачем</h4><p>${b[3]}</p><h4>Как идём</h4><ol class="steps">${b[4].map(s=>`<li><b>${s[0]}.</b> ${s[1]}</li>`).join('')}</ol></div><div><div class="ask"><h4>Вопросы</h4><ol>${b[5].map(q=>`<li>${q}</li>`).join('')}</ol></div><p class="get"><b>Что получаем:</b> ${b[6]}.</p></div></article>`:`<div class="brk" id="b${i}"><b>${b[0]}, ${b[1]} минут</b><span>${hm(at[i])}–${hm(at[i]+b[1])}</span></div>`).join('');
+$('form').innerHTML=[0,6].map(s=>`<ol start="${s+1}">${F.slice(s,s+6).map(q=>`<li>${q}</li>`).join('')}</ol>`).join('');
+$('ex').innerHTML=X.map(x=>`<div><span>${x[0]}</span><i style="width:${x[1]/6*100}%"></i><span>${x[1]} ${x[1]>4?'голосов':'голоса'}</span></div>`).join('');
+// ведение: шаг i, end — когда закончится, left — остаток на паузе
+const K='recount-session';let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(!s||!B[s.i])s=null;
+const keep=()=>{try{s?localStorage.setItem(K,JSON.stringify(s)):localStorage.removeItem(K)}catch(e){}};
+function tick(){if(!s)return;const l=Math.round((s.end?s.end-Date.now():s.left)/1000),a=Math.abs(l);$('tm').textContent=`${l<0?'+':''}${a/60|0}:${String(a%60).padStart(2,'0')}`;$('tm').className=l<0?'late':''}
+function show(go){$('live').hidden=!s;document.body.classList.toggle('run',!!s);$('go').textContent=s?'Начать сначала':'Начать сессию с таймером';
+  B.forEach((_,i)=>{for(const p of['w','b'])$(p+i).classList.toggle('on',!!s&&s.i==i)});
+  if(s){$('lt').textContent=`${B[s.i][0]}${B[s.i+1]?`. Дальше: ${B[s.i+1][0].toLowerCase()}`:''}`;$('prev').disabled=!s.i;$('next').textContent=B[s.i+1]?'Дальше':'Завершить';$('pause').textContent=s.end?'Пауза':'Продолжить';if(go)$('b'+s.i).scrollIntoView()}
+  keep();tick()}
+const step=i=>{s=B[i]?{i,end:Date.now()+B[i][1]*6e4}:null;show(true)};
+$('go').addEventListener('click',()=>step(0));$('next').addEventListener('click',()=>step(s.i+1));$('prev').addEventListener('click',()=>step(s.i-1));$('stop').addEventListener('click',()=>{s=null;show()});
+$('pause').addEventListener('click',()=>{s=s.end?{i:s.i,left:s.end-Date.now()}:{i:s.i,end:Date.now()+s.left};show()});
+setInterval(tick,500);show();
+}</script></body></html>
