@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рабочая страница диагностики Recount</title>
+<meta name="claude:search" content="Заполняемая рабочая страница диагностики бизнеса Recount: 58 вопросов рабочей встречи по темам с полями для ответов, план по неделям, участники, документы и данные, критерии приёмки восьми результатов и список дел. Поля сохраняются сами, итоги можно скопировать текстом. Рабочая тетрадь проекта, трекер, чек-лист.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1819);--ink:light-dark(#18272a,#edf2f1);--mut:light-dark(#516265,#a9b8b8);--line:light-dark(#cfdbd9,#2c3f41);--field:light-dark(#7f9391,#5f7678);--deep:light-dark(#1b3a40,#17343a);--tint:light-dark(#edf3f2,#162527);--gold:light-dark(#8f6510,#e0b456);--head:light-dark(#1b3a40,#edf2f1);--ok:light-dark(#dcebdc,#1f3d2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.02;text-wrap:balance}h2{font-size:clamp(32px,4vw,44px);line-height:1.05;color:var(--head)}h3{font-size:18px;line-height:1.35;font-weight:800}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,52px) max(16px,calc((100vw - 1200px)/2),4vw)}.tint{background:var(--tint)}
+.lead{max-width:46em;margin-top:10px;color:var(--mut)}
+header{background:var(--deep);color:#fff}header .lead{color:#dbe6e5}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.sum{display:grid;gap:14px}.sum div{font-size:15px}.sum b{float:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:#ffffff2e;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#e8bd5c}
+nav{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:6px 20px;background:var(--bg);border-bottom:1px solid var(--line);padding:6px max(16px,calc((100vw - 1200px)/2),4vw)}
+nav .links{display:flex;gap:20px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:none;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;line-height:44px}nav a:hover{text-decoration:underline}
+#st{flex:none;font-size:14px;color:var(--mut)}#st.bad{color:light-dark(#a3261b,#ff9d92);font-weight:700}
+label{display:block;font-size:14px;color:var(--mut)}
+input,textarea,select{display:block;width:100%;min-height:44px;margin-top:4px;padding:9px 11px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--field);border-radius:6px}
+textarea{resize:vertical;line-height:1.45;field-sizing:content;max-height:420px}:disabled{opacity:.6}
+input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;min-height:0;margin:0;padding:0;border-radius:5px;cursor:pointer}
+input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}input[type=checkbox]:checked::after{content:"";display:block;width:7px;height:13px;margin:2px auto;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:16px;color:var(--ink);cursor:pointer}
+.steps{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;font-size:15px}.steps li{border-top:3px solid var(--gold);padding-top:8px;line-height:1.35}.steps b{display:block}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;margin-top:26px;align-items:end}.q label{font-size:16px;color:var(--ink);font-weight:600}.q textarea{font-weight:400}.q .hint{font-weight:400;color:var(--mut)}
+.wide{margin-top:22px}
+.wk{margin-top:32px}.wk>h3{font-size:22px;border-bottom:2px solid var(--head);padding-bottom:8px}.wk>h3 span{font-weight:500;font-size:16px;color:var(--mut);margin-left:10px}
+.row{display:grid;gap:10px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:end}
+.row.plan{grid-template-columns:minmax(0,2.2fr) 150px minmax(0,1.1fr) 160px}.row.man{grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) minmax(0,1.2fr) 160px}.row.doc{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 160px minmax(0,1.3fr) 130px}.row.job{grid-template-columns:26px minmax(0,2fr) minmax(0,1fr) 160px}
+.row .t{align-self:center}.row .t p,.row .t summary+p{font-size:15px;color:var(--mut)}.row .ck{align-self:end;padding:9px 0}.job>input[type=checkbox]{margin-bottom:9px}
+summary{cursor:pointer;font-weight:700;min-height:32px;line-height:1.4}summary small{font-size:14px;font-weight:500;color:var(--mut)}
+.done{background:linear-gradient(90deg,var(--ok),transparent 60%)}
+.res{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,1fr);gap:12px 24px;border-top:2px solid var(--head);margin-top:24px;padding-top:18px}.res .n{font:700 46px/.9 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--gold)}.res p{color:var(--mut)}.res .side{display:grid;gap:12px;align-content:start}
+.fin{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}button{min-height:48px;padding:0 22px;border:0;border-radius:24px;background:light-dark(#1b3a40,#e0b456);color:light-dark(#fff,#18272a);font:700 16px Manrope,system-ui,sans-serif;cursor:pointer}
+#out{margin-top:16px}#out[hidden]{display:none}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.row.plan,.row.man,.row.doc{grid-template-columns:1fr 1fr}.row .t{grid-column:1/-1}.res{grid-template-columns:44px minmax(0,1fr)}.res .side{grid-column:2}}
+@media(max-width:600px){.q{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr}.row.job{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr)}.row.job>:nth-child(2){grid-column:2/-1}.row.job>:nth-child(3){grid-column:2}.row.job>input{align-self:start;margin-top:32px}.res{grid-template-columns:minmax(0,1fr)}.res .side{grid-column:1}nav{flex-wrap:wrap}nav .links{flex:1 0 100%}#st{padding-bottom:4px}html{scroll-padding-top:96px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.say{margin-top:24px;max-width:46em;font-size:18px;font-style:italic}.tl{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.tl a{color:var(--gold);font-weight:700;line-height:44px;text-decoration:none}.tl a:hover{text-decoration:underline}
+.tp{margin-top:28px}.tp h3{font-size:22px;border-bottom:2px solid var(--head);padding-bottom:8px}.tp h3 span{float:right;font-weight:500;font-size:16px;color:var(--mut)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}.qa.must .tx{font-weight:700}.qa small{font-size:15px;font-weight:400;color:var(--mut)}.qa em{display:block;font-size:14px;font-style:normal;font-weight:600;color:var(--gold)}.qa textarea{margin:0;font-weight:400}
+.only .qa:not(.must),.only .tp:not(:has(.must)){display:none}
+@media(max-width:600px){.qa{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band"><div class="top"><div><h1>Рабочая страница диагностики Recount</h1>
+<p class="lead" id="lead">Заполняем вместе: ответы первой встречи, даты, людей, данные и готовность восьми результатов. Всё сохраняется само.</p></div>
+<div class="sum" id="sum"></div></div></header>
+<nav><div class="links"><a href="#vstrecha">Встреча</a><a href="#plan">План</a><a href="#ludi">Люди</a><a href="#dannye">Данные</a><a href="#rezultaty">Результаты</a><a href="#itogi">Итоги</a></div><span id="st" role="status">Загружаю ответы…</span></nav>
+<main>
+<section class="band" id="vstrecha"><h2>Первая рабочая встреча</h2><ol class="steps" id="steps"></ol><p class="say">«Сегодня договоримся о людях, датах и данных, чтобы после праздников сразу начать работу. Ещё я задам несколько вопросов о том, как компания устроена сейчас. Если точного ответа нет, так и говорите: это тоже полезно».</p>
+<label class="ck" for="only"><input type="checkbox" id="only">Показать только обязательные вопросы: они укладываются в 30 минут</label>
+<div class="tl" id="tl"></div><div id="q"></div></section>
+<section class="band tint" id="plan"><h2>План по неделям</h2><p class="lead">Нажмите на название, чтобы увидеть, как устроен шаг. <a href="../session/index.html" style="color:var(--gold);font-weight:700">План и вопросы стратегической сессии</a></p>
+<div class="q"><label for="start">Первый рабочий день диагностики<input type="date" id="start"></label><p id="dl"></p></div><div id="weeks"></div></section>
+<section class="band" id="ludi"><h2>Люди</h2><p class="lead">Нужно 6–8 интервью. Руководитель продаж и минимум два менеджера обязательны.</p><div id="men"></div></section>
+<section class="band tint" id="dannye"><h2>Документы и данные</h2><p class="lead">Имена и телефоны покупателей, коммерческие условия магазинов и доступ к админке не нужны.</p><div id="docs"></div></section>
+<section class="band" id="rezultaty"><h2>Восемь результатов</h2><p class="lead">Критерии взяты из коммерческого предложения. Результат готов, когда отмечены все.</p><div id="res"></div></section>
+<section class="band tint" id="itogi"><h2>Итоги встречи</h2><p class="lead">У каждого дела есть имя и дата.</p><div id="jobs"></div>
+<label class="wide" for="notes">Заметки и решения<textarea id="notes" rows="4"></textarea></label>
+<div class="fin"><button type="button" id="copy">Скопировать итоги текстом</button><span id="cs" role="status"></span></div><textarea id="out" rows="10" readonly hidden aria-label="Итоги текстом"></textarea></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i);
+const steps=[['0–3','Цель и восемь результатов'],['3–8','Договор и связь'],['8–16','Люди и календарь'],['16–22','Данные и показ платформы'],['22–26','Разметка звонков'],['26–30','Итоги вслух']];
+// тема, вопросы: [обязательный ли, вопрос, подсказка]
+const topics=[["Цель", [[1, "Что должно измениться в компании, чтобы вы сказали: диагностика была не зря?"], [0, "Что беспокоит вас сильнее всего прямо сейчас?"], [0, "Что уже пробовали наладить и почему не получилось?"], [0, "Что работает хорошо и чего нельзя потерять?"], [0, "Все ли собственники одинаково видят цель?"]]],
+["Договор и связь", [[1, "Кто подписывает договор и к какому дню?"], [1, "Кто будет ответственным с вашей стороны?", "Нужно до 2–3 часов в неделю."], [0, "Кто заменит этого человека, если он занят или в отъезде?"], [0, "Где удобнее вести рабочий чат и кого в него добавить?"], [0, "Как быстро вы обычно отвечаете и как с вами связаться в поездках?"]]],
+["Люди и даты", [[1, "Когда сотрудники выходят после праздников? Работаете ли 7 и 19 января?"], [1, "В какой день проводим стратегическую сессию на 2–2,5 часа?", "Предлагаем первую рабочую неделю января."], [1, "Кто в ней участвует: кто из собственников, кто ведёт продажи, магазины и платформу?"], [1, "С кем поговорить отдельно?", "Нужно 6–8 человек, среди них руководитель продаж и минимум два менеджера."], [0, "Кому из них нужен переводчик?"], [0, "Что сотрудники уже знают о диагностике? Кто и как им о ней расскажет?"], [1, "Нового коммерческого директора не ждём, а его роль описываем в схеме. Подтверждаете?"]]],
+["Структура и решения", [[0, "Сколько человек в компании и кто чем занимается?"], [0, "Кто кому подчиняется на самом деле?"], [0, "Какие решения за последнюю неделю не могли принять без вас?"], [0, "Что остановится, если вы на две недели выпадете из работы?"], [0, "За что сейчас отвечают сразу двое, а за что никто?"], [0, "Как вы ставите задачи и узнаёте, что они сделаны?"]]],
+["Магазины", [[0, "Как подключали последний магазин: кто нашёл, кто договаривался, сколько дней ушло?"], [0, "На каком шаге магазины чаще всего отказываются или пропадают?"], [0, "Кто работает с магазином после подключения?"], [0, "Кто следит за ценами и остатками и что происходит, когда они неверны?"], [0, "Сколько магазинов подключено, а сколько реально продаёт?"]]],
+["Покупатели и звонки", [[1, "Кто принимает звонки и сколько их в день?"], [1, "Ведёте ли вы учёт звонков и их причин?"], [1, "Кто сможет пять рабочих дней отмечать причину каждого звонка?", "Это несколько секунд на звонок."], [0, "О чём спрашивают чаще всего?"], [0, "Кто звонит: частные покупатели, бригады или компании?"], [0, "Расскажите о последнем заказе по телефону. Почему человек не оформил его сам?"], [0, "Что происходит, когда товара нет или цена изменилась?"], [0, "Возвращаются ли покупатели и как вы это видите?"]]],
+["Отдел продаж и найм", [[1, "Когда выходят 10 новых менеджеров и начался ли набор?"], [0, "Чем они будут заниматься: магазинами, покупателями или всем сразу?"], [0, "Кто их будет обучать и чему в первую очередь?"], [0, "За что сейчас платят менеджерам: оклад, процент, бонусы?"], [0, "Выгодно ли менеджеру, чтобы покупатель заказывал на сайте сам?"], [0, "Как вы понимаете, что менеджер работает хорошо?"]]],
+["Деньги и цифры", [[0, "На чём Recount зарабатывает сейчас и что приносит больше всего?"], [0, "Какие цифры вы смотрите каждую неделю, а каких не хватает?"], [0, "Знаете ли вы, во что обходится один заказ по телефону и один на сайте?"], [1, "Какие сводные цифры вы готовы показать?", "Условия отдельных магазинов не нужны."]]],
+["Платформа", [[1, "Кто покажет платформу и когда?", "Нужны одна-две встречи по 1,5–2 часа."], [0, "Что менеджеры до сих пор делают вручную?"], [0, "Что уже автоматизировано, но почти не используется?"], [0, "Какие доработки стоят в очереди и кто решает, что делать первым?"], [0, "Когда разработчики смогут выделить два часа на общую сессию на второй неделе?"]]],
+["Данные и документы", [[1, "Кто подготовит выгрузку заказов за 3–6 месяцев?", "Срок: 3 рабочих дня после подписания договора."], [1, "Видно ли в ней, что заказ пришёл по телефону, а не через сайт?"], [0, "Видно ли, что заказ оплачен и что покупатель вернулся?"], [0, "Есть ли схема компании, список сотрудников, регламенты, бизнес-план?", "Подойдут и черновики."], [0, "Есть ли показатели отдела продаж и описание мотивации?"]]],
+["Завершение", [[1, "Что важное мы сегодня не обсудили?"], [1, "Что может помешать нам начать вовремя?"]]]];
+const qs=topics.flatMap((t,i)=>t[1].map((q,j)=>({id:`q-${i}-${j}`,t:i,must:q[0],q:q[1],h:q[2]})));
+const board=[
+ ['Погружение','Неделя 1',[
+   ['Стартовый звонок','30 минут','Согласуем состав сессии, график интервью и форму разметки звонков. Знакомимся с вашим ответственным и создаём рабочий чат.'],
+   ['Стратегическая сессия','2–2,5 часа','Встреча идёт по блокам: видение на 12–24 месяца, что мешает расти, что должно измениться, кто принимает решения. В конце участники голосуют за главное.'],
+   ['Интервью','6–8 человек','Говорим с каждым отдельно и спрашиваем о реальных случаях, а не о мнениях: как прошёл последний заказ, кто принял решение, где пришлось ждать.'],
+   ['Показ платформы','1–2 встречи','Ваш владелец продукта и технический руководитель проводят нас по пути покупателя, работе менеджера и кабинету поставщика. Доступ к системе нам не нужен.'],
+   ['Разметка звонков','5 раб. дней','Сотрудник после звонка выбирает причину в простой форме. Это несколько секунд, сами разговоры мы не слушаем.'],
+   ['Контрольная точка','30 минут','Показываем первую картину, называем, каких данных не хватает, и уточняем, что проверяем на второй неделе.']],
+  [['Сводим анкеты до сессии','','Группируем ответы по темам и отмечаем расхождения между участниками. На сессии обсуждаем сразу их, а не пересказываем анкеты.'],
+   ['Составляем карту запросов и болей','','Раскладываем всё, что назвали участники, по темам и по числу голосов. Формулировки оставляем вашими.'],
+   ['Записываем гипотезы для проверки','','Каждое предположение превращаем в вопрос к данным. Например: «чаще всего звонят, чтобы узнать наличие» проверит разметка звонков.']],
+  'общая картина, карта запросов и болей, список гипотез'],
+ ['Анализ','Неделя 2',[
+   ['Сессия с вашими разработчиками','2 часа','Мы рассказываем о проблеме и ожидаемом эффекте, разработчики оценивают каждую доработку в днях. Затем вместе расставляем приоритеты.']],
+  [['Разбираем обезличенную выгрузку заказов','','Считаем доли заказов через сайт и звонок, долю повторных, состав и сумму заказов. Персональные данные покупателей не нужны.'],
+   ['Группируем причины звонков','','Объединяем похожие причины, выстраиваем по частоте и выбираем пять главных.'],
+   ['Оцениваем отдел продаж','','Восстанавливаем два пути, магазина и покупателя, и на каждом шаге отмечаем, где теряются договоры и заказы.'],
+   ['Считаем стоимость заказа по каналам','','Сравниваем заказ через менеджера и через сайт: сколько времени и расходов уходит на каждый. Все допущения записываем рядом.'],
+   ['Готовим бизнес-часть реестра доработок','','По каждой доработке описываем проблему, источник, сценарий, ожидаемый эффект, показатель и критерии приёмки.']],
+  'подтверждённые узкие места с цифрами и примерами'],
+ ['Выводы и решение','Недели 2–3',[
+   ['Итоговая встреча с собственниками','1 час','Проходим главные выводы, показываем, где факты совпали с ожиданиями, а где нет, и вместе решаем, что делать дальше.']],
+  [['Пишем отчёт','','Собираем выводы по всем блокам: где теряются деньги, время и управляемость, что срочно, а что подождёт.'],
+   ['Собираем схему структуры, ролей и решений','','У каждого ключевого процесса называем владельца, а решения делим на те, что остаются у собственников, и те, что можно передать.'],
+   ['Готовим план подготовки к найму','','Описываем профиль роли, очерёдность найма, что должно быть готово до первого выхода и показатели первых 90 дней.'],
+   ['Завершаем реестр доработок','','Добавляем оценку ваших разработчиков и считаем итоговый приоритет.'],
+   ['Составляем дорожную карту','','Раскладываем решения на три месяца. У каждого шага есть ответственный, срок и показатель результата.']],
+  'решение о следующем шаге']];
+const res=[
+ ['Карта запросов и болей собственников и ключевых руководителей','Видение на 12–24 месяца, приоритеты и границы перемен.','Неделя 1',
+  ['Каждый участник отдельно заполняет анкету из 10–12 вопросов.','До встречи сводим ответы и находим расхождения.','На стратегической сессии обсуждаем видение, боли и границы перемен, затем голосуем за главное.','Оформляем карту в формулировках самих участников.'],
+  'Собственники и те, кто ведёт продажи, магазины и платформу: 15 минут на анкету и 2–2,5 часа на сессию.','Сессия проведена, карта ранжирована голосованием и разослана участникам не позднее 2 рабочих дней после неё.'],
+ ['Схема структуры, ролей и решений','Кто за что отвечает, какие решения остаются за собственниками, а какие можно передать команде.','Недели 1–3',
+  ['В интервью узнаём, кто что решает на самом деле.','Сверяем ответы со структурой, списком сотрудников и регламентами, если они есть.','Для каждого ключевого процесса называем одного владельца.','Делим решения: остаётся у собственника или переходит команде.'],
+  '6–8 интервью, структура и список сотрудников.','У каждого ключевого процесса назван владелец. Есть список решений, которые можно передать, с указанием, кому они переходят. Проведено не менее 6 интервью.'],
+ ['Оценка отдела продаж и план подготовки к найму','Подключение магазинов и работа с покупателями, места потерь, профиль менеджера и адаптация 10 новых сотрудников.','Недели 1–3',
+  ['Говорим с руководителем продаж и 2–3 менеджерами.','Рисуем две цепочки «как есть»: магазин от первого контакта до подключения, покупатель от обращения до повторного заказа.','Отмечаем, где теряются договоры и заказы, и сверяем мотивацию с целями бизнеса.','Составляем профиль роли, очерёдность найма и показатели первых 90 дней.'],
+  'Интервью отдела продаж, текущие показатели и система мотивации, если они описаны.','Описаны оба направления с местами потерь. Есть профиль роли, очерёдность найма 10 менеджеров и показатели первых 90 дней.'],
+ ['Анализ пути покупателя и причин звонков','Где и почему покупатель уходит из самостоятельного заказа в звонок и что из этого можно снять.','Недели 1–2',
+  ['Готовим простую форму разметки: несколько секунд на звонок.','Пять рабочих дней ваши сотрудники отмечают причину каждого звонка.','По выгрузке считаем доли заказов через сайт и звонок и долю повторных.','Для пяти самых частых причин предлагаем решение: платформа, процесс или менеджер.'],
+  'Разметка звонков и обезличенная выгрузка заказов за 3–6 месяцев.','Разметка велась не менее 5 рабочих дней. Для 5 самых частых причин указаны доля, решение и ответственный. Посчитаны доли заказов по каналам и доля повторных.'],
+ ['Реестр доработок платформы с оценкой трудозатрат','Что поменять в платформе, зачем, с каким эффектом и в каком порядке.','Недели 1–3',
+  ['Смотрим платформу на встрече с владельцем продукта и техническим руководителем.','По каждой доработке описываем проблему, её источник, сценарий и ожидаемый эффект.','На совместной сессии ваши разработчики оценивают трудозатраты в днях.','Считаем приоритет по соотношению эффекта и трудозатрат.'],
+  '1–2 показа платформы по 1,5–2 часа и сессия с разработчиками на 2 часа.','У каждой позиции заполнены все обязательные поля, есть оценка трудозатрат от вашей команды и итоговый приоритет.'],
+ ['Отчёт по итогам стратегического ассессмента','Где теряются деньги, время и управляемость, что критично, а что может подождать.','Недели 2–3',
+  ['Сводим сессию, интервью, разметку звонков и выгрузку.','Считаем стоимость заказа через менеджера и через сайт, маржинальность по направлениям.','Показываем, где представление руководства совпало с фактами, а где нет.','Определяем, какие ключевые показатели нужны и каких не хватает.'],
+  'Обезличенная выгрузка и агрегированные цифры, которые вы сочтёте возможным дать.','Стоимость заказа по каналам и маржинальность по направлениям посчитаны в рамках доступных данных, все допущения перечислены.'],
+ ['Дорожная карта на 3 месяца','Шаги, ответственные, сроки и показатели результата.','Недели 2–3',
+  ['Собираем в один список решения по управлению, продажам, звонкам и платформе.','Отделяем срочное от того, что может подождать.','Расставляем шаги с учётом связей между ними и загрузки людей.','Назначаем ответственного, срок и показатель для каждого шага.'],
+  'Подтвердить, кто сможет отвечать за шаги.','У каждого шага есть ответственный, срок и показатель результата.'],
+ ['Итоговая встреча с собственниками','Разбор выводов и решение, что делаем дальше.','До конца недели 3',
+  ['Передаём все документы.','За час проходим главные выводы и отвечаем на вопросы.','Вы решаете, что внедрять, в каком порядке и чьими силами.'],
+  '1 час собственников в удобную для вас дату.','Все документы переданы не позднее 15-го рабочего дня, итоговая встреча проведена.']];
+const men=['Собственник','Собственник','Руководитель продаж','Менеджер 1','Менеджер 2','Менеджер 3','Работа с магазинами 1','Работа с магазинами 2','Владелец продукта','Технический руководитель'];
+// номера полей идут с единицы: так сохранённые ответы остаются на своих местах
+const docs=[['Выгрузка заказов за 3–6 месяцев','Дата, канал, состав, сумма, доставка, признак повторного заказа. 3 рабочих дня после подписания договора'],['Структура и список сотрудников','Должность, чем занимается, кому подчиняется'],['Показатели отдела продаж','Звонки, заказы, подключённые магазины'],['Мотивация менеджеров','Оклад, бонусы, за что платят'],['Регламенты и бизнес-план','Всё, что есть, даже черновики'],['Сводные цифры по экономике заказа','Доход по направлениям, стоимость часа менеджера, доставка и банк на заказ']];
+const jobs=['Отправить письмо с итогами','Подписать договор','Создать рабочий чат','Прислать список людей и график интервью','Отправить анкету участникам сессии','Передать документы и выгрузку','Подготовить форму разметки звонков','Провести стратегическую сессию','','','',''];
+const opt=a=>a.map((o,i)=>`<option value="${i?o:''}">${o}</option>`).join('');
+$('only').addEventListener('change',e=>$('vstrecha').classList.toggle('only',e.target.checked));
+const inp=(id,l,type='text')=>`<label for="${id}">${l}<input id="${id}" type="${type}"${type=='text'?' autocomplete="off"':''}></label>`;
+$('steps').innerHTML=steps.map(s=>`<li><b>${s[0]} мин</b>${s[1]}</li>`).join('');
+$('tl').innerHTML=topics.map((t,i)=>`<a href="#t${i}">${t[0]}</a>`).join('');
+$('q').innerHTML=topics.map((t,i)=>`<section class="tp" id="t${i}"><h3>${t[0]}<span id="n${i}"></span></h3>${qs.filter(q=>q.t==i).map(q=>`<label class="qa${q.must?' must':''}" for="${q.id}"><span class="tx">${q.q}${q.h?` <small>${q.h}</small>`:''}${q.must?'<em>Обязательный</em>':''}</span><textarea id="${q.id}" rows="1" placeholder="Ответ"></textarea></label>`).join('')}</section>`).join('');
+const plan=board.flatMap((w,i)=>[...w[2],...w[3]].map((a,j)=>({id:`p-${i}-${j}`,a,w})));
+$('weeks').innerHTML=board.map(w=>`<div class="wk"><h3>${w[0]}<span>${w[1]}</span></h3>${plan.filter(p=>p.w==w).map(p=>`<div class="row plan" data-done="${p.id}-s"><details class="t"><summary>${p.a[0]}${p.a[1]?` <small>${p.a[1]}</small>`:''}</summary><p>${p.a[2]}</p></details><label for="${p.id}-s">Статус<select id="${p.id}-s">${opt(['Не начато','В работе','Готово'])}</select></label>${inp(p.id+'-w','Ответственный')}${inp(p.id+'-d','Дата','date')}</div>`).join('')}</div>`).join('');
+$('men').innerHTML=men.map((m,i)=>`<div class="row man"><h3 class="t">${m}</h3>${inp(`m-${i}-n`,'Имя и контакт')}${inp(`m-${i}-l`,'Язык, нужен ли перевод')}${inp(`m-${i}-d`,'Дата разговора','date')}</div>`).join('');
+$('docs').innerHTML=docs.map((d,i)=>`<div class="row doc" data-done="d-${i+1}-s"><div class="t"><h3>${d[0]}</h3><p>${d[1]}</p></div>${inp(`d-${i+1}-w`,'Кто передаёт')}${inp(`d-${i+1}-d`,'Срок','date')}${inp(`d-${i+1}-c`,'Комментарий')}<label class="ck"><input type="checkbox" id="d-${i+1}-s">Получено</label></div>`).join('');
+const crit=res.map(r=>r[5].split(/(?<=\.) /));
+$('res').innerHTML=res.map((r,i)=>`<article class="res"><div class="n">${i+1}</div><div><h3>${r[0]}</h3><p>${r[1]}</p>${crit[i].map((c,j)=>`<label class="ck"><input type="checkbox" id="r-${i}-${j}">${c}</label>`).join('')}</div><div class="side"><label for="r-${i}-s">Статус<select id="r-${i}-s">${opt(['Не начат','В работе','Передан','Принят'])}</select></label><label for="r-${i}-c">Замечания или ссылка на документ<textarea id="r-${i}-c" rows="2"></textarea></label></div></article>`).join('');
+$('jobs').innerHTML=jobs.map((t,i)=>`<div class="row job" data-done="j-${i}-s"><input type="checkbox" id="j-${i}-s" aria-label="Сделано">${inp(`j-${i}-t`,'Дело')}${inp(`j-${i}-w`,'Кто')}${inp(`j-${i}-d`,'Срок','date')}</div>`).join('');
+// значение по умолчанию показываем, но не записываем, пока его не изменят
+const def={};jobs.forEach((t,i)=>{if(t)def[`j-${i}-t`]=t});
+
+const els=[...document.querySelectorAll('main input,main textarea,main select')].filter(e=>e.id!='out'&&e.id!='only');
+const val=e=>e.type=='checkbox'?e.checked:e.value;
+const put=(e,v)=>{if(e.type=='checkbox')e.checked=v===true;else e.value=v==null?def[e.id]||'':String(v)};
+const v=id=>val($(id));
+const day=s=>s?s.split('-').reverse().join('.'):'';
+function draw(){
+  document.querySelectorAll('[data-done]').forEach(r=>{const x=v(r.dataset.done);r.classList.toggle('done',x===true||x=='Готово')});
+  topics.forEach((_,i)=>{const a=qs.filter(q=>q.t==i);$('n'+i).textContent=`${a.filter(q=>v(q.id).trim()).length} из ${a.length}`});
+  const allc=crit.flatMap((c,i)=>c.map((_,j)=>`r-${i}-${j}`));
+  const s=[['Ответы на вопросы',qs.filter(q=>v(q.id).trim()).length,qs.length],['Документы и данные',docs.filter((_,i)=>v(`d-${i+1}-s`)).length,docs.length],['Шаги плана',plan.filter(p=>v(p.id+'-s')=='Готово').length,plan.length],['Критерии приёмки',allc.filter(v).length,allc.length]];
+  $('sum').innerHTML=s.map(a=>`<div>${a[0]}<b>${a[1]} из ${a[2]}</b><div class="bar"><i style="width:${a[1]/a[2]*100}%"></i></div></div>`).join('');
+  let t='Укажите дату, и здесь появится 15-й рабочий день.';
+  if(v('start')){const [y,m,d]=v('start').split('-').map(Number),x=new Date(y,m-1,d);let n=0;for(let g=0;g<40;g++){if(x.getDay()%6)n++;if(n==15)break;x.setDate(x.getDate()+1)}
+    if(!isNaN(x))t='15-й рабочий день: '+x.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(/ г\.$/,'')+'. Праздники не учтены: за каждый сдвиньте срок на день.'}
+  $('dl').textContent=t;
+}
+const say=(t,bad)=>{$('st').textContent=t;$('st').className=bad?'bad':''};
+
+// сохранение: одно поле — одна запись, чтобы двое не затирали ответы друг друга
+let store=null,loaded=false;const dirty=new Map(),busy=new Set(),timers={};
+const lock=b=>els.forEach(e=>e.disabled=b);
+function apply(map){for(const e of els)if(!dirty.has(e.id)&&!busy.has(e.id)&&e!==document.activeElement)put(e,map[e.id]);draw()}
+async function save(id){
+  clearTimeout(timers[id]);if(!loaded||busy.has(id)||!dirty.has(id))return;
+  const x=dirty.get(id);dirty.delete(id);busy.add(id);say('Сохраняю…');let ok=true;
+  try{await store.set(id,x)}catch(e){ok=false;if(!dirty.has(id))dirty.set(id,x)}
+  busy.delete(id);
+  if(!ok){say('Не сохранилось. Проверьте связь или права на изменение',true);timers[id]=setTimeout(()=>save(id),8000)}
+  else if(dirty.has(id))save(id);
+  else if(!dirty.size&&!busy.size)say(store.note);
+}
+const changed=(e,wait)=>{dirty.set(e.id,val(e));draw();clearTimeout(timers[e.id]);timers[e.id]=setTimeout(()=>save(e.id),wait)};
+for(const e of els){e.addEventListener('input',()=>changed(e,e.type=='checkbox'||e.tagName=='SELECT'?0:700));e.addEventListener('blur',()=>save(e.id))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)[...dirty.keys()].forEach(save)});
+function ready(map){apply(map);if(!loaded){loaded=true;lock(false);for(const [id,x] of dirty){put($(id),x);save(id)}draw();if(!dirty.size)say(store.note)}}
+
+function local(){
+  const K='recount-rabota';let m={};try{m=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  $('lead').textContent='Ответы первой встречи, даты, люди, данные и готовность восьми результатов. Ответы хранятся только в этом браузере и никому не отправляются. Чтобы передать их, скопируйте итоги внизу страницы.';
+  store={note:'Сохранено только в этом браузере',set:async(id,x)=>{m[id]=x;localStorage.setItem(K,JSON.stringify(m))}};ready(m)}
+async function boot(old){
+  for(const [id,x] of old?.p||[])if($(id))dirty.set(id,x);
+  const db=window.claude?.use?await window.claude.use('db').catch(()=>null):null;
+  if(!db)return local();
+  store={note:'Все ответы сохранены',set:(id,x)=>db.doc('fields/'+id).set({v:x})};
+  const slow=setTimeout(()=>say('Ответы не загрузились. Проверьте связь и откройте страницу заново',true),10000);
+  db.collection('fields').onSnapshot(s=>{
+    if(!loaded&&!s.docs.length&&s.metadata?.fromCache)return;
+    clearTimeout(slow);const m={};s.docs.forEach(d=>m[d.id]=d.data().v);ready(m)
+  },()=>{clearTimeout(slow);say('Нет связи с сохранёнными ответами. Откройте страницу заново',true)});
+}
+function text(){
+  const L=['Диагностика Recount: итоги',''],sec=(h,a)=>{a=a.filter(Boolean);if(a.length)L.push(h,...a.map(x=>'• '+x),'')},j=(...a)=>a.filter(Boolean).join(', ');
+  topics.forEach((t,i)=>sec(t[0],qs.filter(q=>q.t==i).map(q=>v(q.id).trim()&&`${q.q} ${v(q.id).trim()}`)));
+  sec('Сроки',[v('start')&&'Начало диагностики: '+day(v('start')),v('start')&&$('dl').textContent]);
+  sec('План',plan.map(p=>{const x=j(v(p.id+'-s'),v(p.id+'-w'),day(v(p.id+'-d')));return x&&`${p.a[0]}: ${x}`}));
+  sec('Люди',men.map((m,i)=>{const x=j(v(`m-${i}-n`),v(`m-${i}-l`),day(v(`m-${i}-d`)));return x&&`${m}: ${x}`}));
+  sec('Документы и данные',docs.map((d,i)=>{const x=j(v(`d-${i+1}-s`)&&'получено',v(`d-${i+1}-w`),v(`d-${i+1}-d`)&&'срок '+day(v(`d-${i+1}-d`)),v(`d-${i+1}-c`));return x&&`${d[0]}: ${x}`}));
+  sec('Результаты',res.map((r,i)=>{const n=crit[i].filter((_,k)=>v(`r-${i}-${k}`)).length,x=j(v(`r-${i}-s`),n&&`критерии ${n} из ${crit[i].length}`,v(`r-${i}-c`));return x&&`${r[0]}: ${x}`}));
+  sec('Дела',jobs.map((_,i)=>v(`j-${i}-t`)&&(v(`j-${i}-w`)||v(`j-${i}-d`)||v(`j-${i}-s`))&&`${v(`j-${i}-t`)}: ${j(v(`j-${i}-w`),v(`j-${i}-d`)&&'до '+day(v(`j-${i}-d`)),v(`j-${i}-s`)&&'сделано')}`));
+  sec('Заметки',[v('notes').trim()]);return L.join('\n').trim()}
+$('copy').addEventListener('click',async()=>{const t=text();$('out').value=t;try{await navigator.clipboard.writeText(t);$('cs').textContent='Скопировано, можно вставить в письмо'}catch(e){$('out').hidden=false;$('out').select();$('cs').textContent='Текст ниже, скопируйте его вручную'}});
+lock(true);apply({});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({p:[...dirty]}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}</script></body></html>
