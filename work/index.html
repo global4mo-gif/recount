@@ -197,10 +197,50 @@ function local(){
   const K='recount-rabota';let m={};try{m=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
   $('lead').textContent='Ответы первой встречи, даты, люди, данные и готовность восьми результатов. Ответы хранятся только в этом браузере и никому не отправляются. Чтобы передать их, скопируйте итоги внизу страницы.';
   store={note:'Сохранено только в этом браузере',set:async(id,x)=>{m[id]=x;localStorage.setItem(K,JSON.stringify(m))}};ready(m)}
+// общее сохранение в Google Таблицу: адрес веб-приложения Apps Script.
+// Код доступа в репозитории не храним: он приходит в ссылке после #code= и запоминается в браузере.
+const SHEET=window.RECOUNT_SHEET||'';
+const ls=(k,x)=>{try{if(x===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(x))}catch(e){return null}};
+function accessCode(){
+  const m=location.hash.match(/^#code=([\w-]+)/);
+  if(m){ls('recount-code',m[1]);history.replaceState(null,'',location.pathname+location.search)}
+  return m?m[1]:ls('recount-code')}
+async function remote(code){
+  const call=async body=>{
+    const r=await fetch(SHEET,{method:'POST',body:JSON.stringify({code,...body}),signal:AbortSignal.timeout(20000)});
+    const d=await r.json();if(!d.ok)throw new Error(d.error);return d};
+  const copy=ls('recount-rabota')||{},wait=new Set(ls('recount-wait')||[]);let writes=0,first=true;
+  const label=id=>{const e=$(id),r=e.closest('.row,.res'),h=r?.querySelector('h3,summary')?.textContent.trim();
+    const l=e.closest('label');const t=(l?.querySelector('.tx')||l)?.firstChild?.textContent.trim()||e.getAttribute('aria-label')||'';
+    return [h,t].filter(Boolean).join(' · ').slice(0,300)};
+  store={note:'Все ответы сохранены в общей таблице',set:async(id,x)=>{
+    copy[id]=x;wait.add(id);ls('recount-rabota',copy);ls('recount-wait',[...wait]);writes++;
+    await call({op:'set',id,label:label(id),v:x});writes++;
+    if(!dirty.has(id)){wait.delete(id);ls('recount-wait',[...wait])}}};
+  $('lead').textContent='Ответы первой встречи, даты, люди, данные и готовность восьми результатов. Всё сохраняется само в общую таблицу.';
+  async function pull(){
+    const before=writes;
+    try{
+      const {data}=await call({op:'get'});
+      if(before!==writes||busy.size)return;
+      if(first){first=false;
+        // то, что заполнили в этом браузере до подключения таблицы или без связи, переносим в неё
+        for(const [id,x] of Object.entries(copy))if($(id)&&(wait.has(id)||!(id in data)))dirty.set(id,x);
+        ready(data);for(const [id,x] of [...dirty]){put($(id),x);save(id)}draw();
+      }else{apply(data);if(!dirty.size)say(store.note)}
+    }catch(e){
+      if(e.message==='code')say('Код доступа не подошёл. Откройте ссылку, которую вам прислали',true);
+      else say(first?'Ответы не загрузились. Проверьте связь, пробую ещё раз':'Нет связи с таблицей, пробую ещё раз',true)}
+  }
+  await pull();
+  setInterval(()=>{if(!document.hidden)pull()},first?5000:20000);
+}
 async function boot(old){
   for(const [id,x] of old?.p||[])if($(id))dirty.set(id,x);
   const db=window.claude?.use?await window.claude.use('db').catch(()=>null):null;
-  if(!db)return local();
+  if(!db){const code=SHEET&&accessCode();
+    if(code)return remote(code);
+    local();if(SHEET)$('lead').textContent+=' Чтобы они попадали в общую таблицу, откройте страницу по ссылке с кодом доступа.';return}
   store={note:'Все ответы сохранены',set:(id,x)=>db.doc('fields/'+id).set({v:x})};
   const slow=setTimeout(()=>say('Ответы не загрузились. Проверьте связь и откройте страницу заново',true),10000);
   db.collection('fields').onSnapshot(s=>{
